@@ -1,0 +1,14 @@
+const express = require("express");
+const router = express.Router();
+const multer = require("multer");
+const authMiddleware = require("../middlewares/auth.middleware");
+const productController = require("../controllers/product.controller");
+const upload = multer({
+    storage: multer.memoryStorage()
+})
+router.post("/create-product", authMiddleware.authAdmin, upload.single("thumbnail"), productController.createProduct);
+router.get("/", productController.getAllProducts);
+router.get("/:id", productController.getSingleProduct);
+router.put("/:id", authMiddleware.authAdmin, productController.updateProduct);
+router.delete("/:id", authMiddleware.authAdmin, productController.deleteProduct);
+module.exports = router;
