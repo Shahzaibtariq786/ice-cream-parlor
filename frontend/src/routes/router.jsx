@@ -1,0 +1,56 @@
+import { createBrowserRouter } from "react-router-dom";
+import CustomerLayout from "../layouts/CustomerLayout";
+import AdminLayout from "../layouts/AdminLayout";
+
+import Home from "../pages/customer/Home";
+import Products from "../pages/customer/Products";
+import ProductDetails from "../pages/customer/ProductDetails";
+import Cart from "../pages/customer/Cart";
+import Checkout from "../pages/customer/Checkout";
+import MyOrders from "../pages/customer/MyOrders";
+
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+
+import Dashboard from "../pages/admin/Dashboard";
+import ManageProducts from "../pages/admin/ManageProducts";
+import ManageOrders from "../pages/admin/ManageOrders";
+import OrderDetails from "../pages/admin/OrderDetails";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <CustomerLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "products", element: <Products /> },
+      { path: "products/:id", element: <ProductDetails /> },
+      { path: "cart", element: <Cart /> },
+      { path: "checkout", element: <Checkout /> },
+      { path: "my-orders", element: <MyOrders /> },
+    ],
+  },
+  { path: "/login", element: <Login /> },
+  { path: "/register", element: <Register /> },
+  {
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      { index: true, element: <Dashboard /> },
+      { path: "products", element: <ManageProducts /> },
+      { path: "orders", element: <ManageOrders /> },
+      { path: "orders/:id", element: <OrderDetails /> },
+    ],
+  },
+  {
+    path: "*",
+    element: (
+      <main className="mx-auto max-w-3xl px-5 py-20 text-center">
+        <h1 className="text-3xl font-bold">404 - Page not found</h1>
+        <a className="mt-4 inline-block text-pink-700 underline" href="/">Return home</a>
+      </main>
+    ),
+  },
+]);
+
+export default router;
