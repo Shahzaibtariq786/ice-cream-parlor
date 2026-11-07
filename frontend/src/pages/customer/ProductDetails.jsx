@@ -6,7 +6,7 @@ import { getProductById } from "../../services/productService";
 import { formatCurrency } from "../../utils/formatCurrency";
 
 function ProductDetails() {
-  const { id } = useParams();
+  const { slug } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -18,7 +18,7 @@ function ProductDetails() {
       setLoading(true);
       setError("");
       try {
-        const data = await getProductById(id);
+        const data = await getProductById(slug);
         const result = data.product || data.data || data;
         if (isMounted) setProduct(result);
       } catch (err) {
@@ -30,7 +30,7 @@ function ProductDetails() {
 
     loadProduct();
     return () => { isMounted = false; };
-  }, [id]);
+  }, [slug]);
 
   if (loading) return <Loader message="Loading product details..." />;
   if (error) return <p className="rounded-lg bg-red-50 p-4 text-red-700">{error}</p>;

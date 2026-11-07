@@ -1,40 +1,111 @@
+
 const productModel = require("../models/product.model");
 const { uploadProductImage } = require("../services/storage.service");
 
 async function createProduct(req, res) {
-  const { title, description, price, category } = req.body;
-  const file = req.file;
-  const result = await uploadProductImage(file.buffer.toString("base64"));
-  const product = await productModel.create({
-    thumbnail: result.url,
-    title,
-    description,
-    price,
-    category,
-    admin: req.user.id,
-  });
- return res.status(201).json({
-    message: "Product created successfully.",
-    product: {
-      id: product._id,
-      thumbnail: product.thumbnail,
-      title: product.title,
-      description: product.description,
-      price: product.price,
-      category: product.category,
-      admin: product.admin,
-    },
-  });
+  try {
+    const { title, description, price, category, slug } = req.body;
+    const file = req.file;
+
+    if (!file) {
+      return res.status(400).json({
+        message: "Product thumbnail is required",
+      });
+    }
+
+    const result = await uploadProductImage(
+      file.buffer.toString("base64")
+    );
+
+    const product = await productModel.create({
+      thumbnail: result.url,
+      title,
+      description,
+      price,
+      slug,
+      category,
+      admin: req.user.id,
+    });
+
+    return res.status(201).json({
+      message: "Product created successfully.",
+      product: {
+        id: product._id,
+        thumbnail: product.thumbnail,
+        title: product.title,
+        slug: product.slug,
+        description: product.description,
+        price: product.price,
+        category: product.category,
+        admin: product.admin,
+      },
+    });
+  } catch (error) {
+    console.error("Create product error:", error);
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "A product with this slug already exists.",
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
 }
 
+
 async function getAllProducts(req, res) {
-  const allProducts = await productModel.find();
-  return res.status(200).json({
-    message: "Products fetched successfully",
-    allProducts,
-  });
+  try {
+    const allProducts = await productModel.find();
+
+    return res.status(200).json({
+      message: "Products fetched successfully",
+      allProducts,
+    });
+  } catch (error) {
+    console.error("Get all products error:", error);
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
 }
+
+
 const getSingleProduct = async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    const product = await productModel.findOne({ slug });
+
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found",
+      });
+    }
+
+    return res.status(200).json({
+      product,
+    });
+  } catch (error) {
+    console.error("Get single product error:", error);
+
+    return res.status(500).json({
+      message: "Server error",
+    });
+  }
+};
+
+
+const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -46,72 +117,90 @@ const getSingleProduct = async (req, res) => {
       });
     }
 
-    res.status(200).json({
-      product,
-    });
-  } catch (error) {
-    console.log(error);
+    const { title, description, price, category, slug } = req.body;
 
-    res.status(500).json({
-      message: "Server error",
-    });
-  }
-};
+    // Update only the fields supplied by the admin
+    if (title !== undefined) product.title = title;
+    if (description !== undefined) product.description = description;
+    if (price !== undefined) product.price = price;
+    if (category !== undefined) product.category = category;
 
-const updateProduct = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const updatedProduct = await productModel.findByIdAndUpdate(id, req.body, {
-      new: true,
-      runValidators: true,
-    });
-
-    if (!updatedProduct) {
-      return res.status(404).json({
-        message: "Product not found",
-      });
+    // Change the slug only when the admin explicitly supplies it
+    if (slug !== undefined) {
+      product.slug = slug;
     }
 
-    res.status(200).json({
+    // Save runs the schema's pre("validate") middleware
+    const updatedProduct = await product.save();
+
+    return res.status(200).json({
       message: "Product updated successfully",
       product: updatedProduct,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Update product error:", error);
 
-    res.status(500).json({
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "A product with this slug already exists.",
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid product ID",
+      });
+    }
+
+    return res.status(500).json({
       message: "Server error",
     });
   }
 };
 
+
 const deleteProduct = async (req, res) => {
   try {
     const { id } = req.params;
+
     const deletedProduct = await productModel.findByIdAndDelete(id);
+
     if (!deletedProduct) {
       return res.status(404).json({
         message: "Product not found",
       });
     }
-    res.status(200).json({
+
+    return res.status(200).json({
       message: "Product deleted successfully",
       product: deletedProduct,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Delete product error:", error);
 
-    res.status(500).json({
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid product ID",
+      });
+    }
+
+    return res.status(500).json({
       message: "Server error",
     });
   }
 };
+
 
 module.exports = {
   createProduct,
   getAllProducts,
   getSingleProduct,
   updateProduct,
-  deleteProduct
+  deleteProduct,
 };

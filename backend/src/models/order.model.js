@@ -136,6 +136,16 @@ const recipientSchema = new mongoose.Schema(
 // 4. Main Order schema
 const orderSchema = new mongoose.Schema(
   {
+       orderNumber: {
+      type: Number,
+      required: true,
+      min: 1010,
+      validate: {
+        validator: Number.isInteger,
+        message: "Order number must be a whole number",
+      },
+    },
+
     // Customer account that owns this order
     user: {
       type: mongoose.Schema.Types.ObjectId,
@@ -204,6 +214,15 @@ const orderSchema = new mongoose.Schema(
   }
 );
 
+orderSchema.index(
+  { orderNumber: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      orderNumber: { $type: "number" },
+    },
+  }
+);
 
 // 5. Create and export the model
 const orderModel = mongoose.model("order", orderSchema);

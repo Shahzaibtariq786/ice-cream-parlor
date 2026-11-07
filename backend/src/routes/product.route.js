@@ -8,7 +8,7 @@ const upload = multer({
 })
 router.post("/create-product", authMiddleware.authAdmin, upload.single("thumbnail"), productController.createProduct);
 router.get("/", productController.getAllProducts);
-router.get("/:id", productController.getSingleProduct);
+router.get("/:slug", productController.getSingleProduct);
 router.put("/:id", authMiddleware.authAdmin, productController.updateProduct);
 router.delete("/:id", authMiddleware.authAdmin, productController.deleteProduct);
 module.exports = router;

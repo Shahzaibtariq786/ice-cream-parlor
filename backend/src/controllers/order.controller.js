@@ -2,6 +2,7 @@
 const cartModel = require("../models/cart.model");
 const productModel = require("../models/product.model");
 const orderModel = require("../models/order.model");
+const getNextOrderNumber = require("../utils/getNextOrderNumber");
 
 const createOrder = async (req, res) => {
   try {
@@ -59,26 +60,29 @@ const createOrder = async (req, res) => {
       });
     }
 
-    // STEP 4: Calculate the bill
-    const subtotal = orderItems.reduce(
-      (total, item) => total + item.subtotal,
-      0
-    );
+   // STEP 4: Calculate the bill
+const subtotal = orderItems.reduce(
+  (total, item) => total + item.subtotal,
+  0
+);
 
-    const deliveryFee = 0;
-    const totalAmount = subtotal + deliveryFee;
+const deliveryFee = 0;
+const totalAmount = subtotal + deliveryFee;
 
-    // STEP 5: Create the complete order document
-    const order = await orderModel.create({
-      user: req.user.id,
-      items: orderItems,
-      orderPlacer,
-      recipient,
-      subtotal,
-      deliveryFee,
-      totalAmount,
-      // Status defaults to "pending" in the Order schema
-    });
+// Generate the next sequential order number
+const orderNumber = await getNextOrderNumber();
+
+// STEP 5: Create the complete order document
+const order = await orderModel.create({
+  orderNumber,
+  user: req.user.id,
+  items: orderItems,
+  orderPlacer,
+  recipient,
+  subtotal,
+  deliveryFee,
+  totalAmount,
+});
 
     // STEP 6: Clear the cart only after the order is saved
     cart.items = [];

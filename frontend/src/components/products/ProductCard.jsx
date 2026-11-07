@@ -38,7 +38,7 @@ function ProductCard({ product }) {
           </span>
 
           <Link
-            to={`/products/${product._id}`}
+            to={`/products/${product.slug}`}
             className="rounded-lg bg-pink-600 px-3 py-2 text-sm font-medium text-white hover:bg-pink-700"
           >
             View details
@@ -50,3 +50,4 @@ function ProductCard({ product }) {
 }
 
 export default ProductCard;
+ 
