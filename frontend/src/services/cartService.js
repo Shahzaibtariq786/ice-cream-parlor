@@ -1,3 +1,4 @@
+
 import api from "./api";
 
 export const getCart = async () => {
@@ -6,12 +7,19 @@ export const getCart = async () => {
 };
 
 export const addToCart = async (productId, quantity = 1) => {
-  const response = await api.post("/cart", { productId, quantity });
+  const response = await api.post("/cart", {
+    productId,
+    quantity,
+  });
+
   return response.data;
 };
 
-export const updateCartItem = async (itemId, quantity) => {
-  const response = await api.patch(`/cart/${itemId}`, { quantity });
+export const updateCartItem = async (productId, quantity) => {
+  const response = await api.patch(`/cart/${productId}`, {
+    quantity,
+  });
+
   return response.data;
 };
 

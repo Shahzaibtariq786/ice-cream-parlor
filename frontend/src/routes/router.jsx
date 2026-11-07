@@ -1,4 +1,6 @@
+
 import { createBrowserRouter } from "react-router-dom";
+
 import CustomerLayout from "../layouts/CustomerLayout";
 import AdminLayout from "../layouts/AdminLayout";
 
@@ -17,6 +19,8 @@ import ManageProducts from "../pages/admin/ManageProducts";
 import ManageOrders from "../pages/admin/ManageOrders";
 import OrderDetails from "../pages/admin/OrderDetails";
 
+import { RequireAuth } from "../context/AuthContext";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -25,29 +29,53 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "products", element: <Products /> },
       { path: "products/:slug", element: <ProductDetails /> },
-      { path: "cart", element: <Cart /> },
-      { path: "checkout", element: <Checkout /> },
-      { path: "my-orders", element: <MyOrders /> },
+
+      // Customer-only routes
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: "cart", element: <Cart /> },
+          { path: "checkout", element: <Checkout /> },
+          { path: "my-orders", element: <MyOrders /> },
+        ],
+      },
     ],
   },
+
   { path: "/login", element: <Login /> },
   { path: "/register", element: <Register /> },
+
+  // Admin-only routes
   {
     path: "/admin",
-    element: <AdminLayout />,
+    element: <RequireAuth allowedRoles={["admin"]} />,
     children: [
-      { index: true, element: <Dashboard /> },
-      { path: "products", element: <ManageProducts /> },
-      { path: "orders", element: <ManageOrders /> },
-      { path: "orders/:id", element: <OrderDetails /> },
+      {
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <Dashboard /> },
+          { path: "products", element: <ManageProducts /> },
+          { path: "orders", element: <ManageOrders /> },
+          { path: "orders/:id", element: <OrderDetails /> },
+        ],
+      },
     ],
   },
+
   {
     path: "*",
     element: (
       <main className="mx-auto max-w-3xl px-5 py-20 text-center">
-        <h1 className="text-3xl font-bold">404 - Page not found</h1>
-        <a className="mt-4 inline-block text-pink-700 underline" href="/">Return home</a>
+        <h1 className="text-3xl font-bold">
+          404 - Page not found
+        </h1>
+
+        <a
+          className="mt-4 inline-block text-pink-700 underline"
+          href="/"
+        >
+          Return home
+        </a>
       </main>
     ),
   },

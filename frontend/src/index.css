@@ -27,3 +27,7 @@ a {
 button {
   cursor: pointer;
 }
+
+@utility quantityBtn{
+  @apply bg-gray-600 text-white text-3xl px-2 rounded-xl min-w-10 text-center py-1;
+}
