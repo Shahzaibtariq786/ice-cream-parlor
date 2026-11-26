@@ -116,7 +116,12 @@ const loginUser = async (req, res) => {
       },
       process.env.JWT_SECRET,
     );
-    res.cookie("token", token);
+    res.cookie("token", token, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+});
+
     res.status(200).json({
       message: "User Logged in successfully",
       user: {
@@ -134,13 +139,18 @@ const loginUser = async (req, res) => {
   }
 };
 
-const logout = async(req, res)=>{
-  res.clearCookie("token");
-  res.status(200).json({
+const logout = async (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  });
+
+  return res.status(200).json({
     success: true,
-    message: "User Logged Out Successfully",
-  })
-}
+    message: "User logged out successfully.",
+  });
+};
 
 const getCurrentUser = async (req, res) => {
   try {
