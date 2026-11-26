@@ -1,10 +1,7 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
 import PageTitle from "../../components/common/PageTitle";
 import Loader from "../../components/common/Loader";
-
 import { useCart } from "../../context/CartContext";
 import { formatCurrency } from "../../utils/formatCurrency";
 

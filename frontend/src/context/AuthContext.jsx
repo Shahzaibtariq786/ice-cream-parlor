@@ -1,6 +1,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import {
+  registerUser,
   loginUser,
   logoutUser,
   getCurrentUser,
@@ -60,20 +61,44 @@ export function AuthProvider({ children }) {
     return currentUser;
   };
 
+
+  // Register a new customer
+  const register = async (userData) => {
+    // Create the account and receive the authentication cookie
+    await registerUser(userData);
+
+    // Retrieve the newly registered user
+    const response = await getCurrentUser();
+    const currentUser = extractUser(response);
+
+    if (!currentUser) {
+      throw new Error(
+        "Registration succeeded, but user information could not be retrieved."
+      );
+    }
+
+    // Update global authentication state
+    setUser(currentUser);
+
+    return currentUser;
+  };
+
+
   // Logout
   const logout = async () => {
     await logoutUser();
     setUser(null);
   };
 
-  const value = {
-    user,
-    authLoading,
-    isAuthenticated: Boolean(user),
-    login,
-    logout,
-    checkAuth,
-  };
+const value = {
+  user,
+  authLoading,
+  isAuthenticated: Boolean(user),
+  login,
+  register,
+  logout,
+  checkAuth,
+};
 
   return (
     <AuthContext.Provider value={value}>

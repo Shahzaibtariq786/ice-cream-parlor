@@ -66,63 +66,64 @@ export function CartProvider({ children }) {
   }, [authLoading, fetchCart]);
 
   // Add a product to the cart
-  const addProductToCart = async (productId, quantity = 1) => {
-    setCartError("");
+const addProductToCart = async (productId, quantity = 1) => {
+  setCartError("");
 
-    try {
-      const response = await addToCart(productId, quantity);
+  try {
+    const response = await addToCart(productId, quantity);
 
-      // Backend returns { message, cart }
-      setCartItems(response.cart?.items || []);
+    // Fetch the updated cart with populated product details
+    await fetchCart();
 
-      return response;
-    } catch (error) {
-      setCartError(
-        error.response?.data?.message || "Could not add product to cart."
-      );
+    return response;
+  } catch (error) {
+    setCartError(
+      error.response?.data?.message ||
+        "Could not add product to cart."
+    );
 
-      throw error;
-    }
-  };
+    throw error;
+  }
+};
 
   // Update a product's quantity
-  const changeCartQuantity = async (productId, quantity) => {
-    setCartError("");
+const changeCartQuantity = async (productId, quantity) => {
+  setCartError("");
 
-    try {
-      const response = await updateCartItem(productId, quantity);
+  try {
+    const response = await updateCartItem(productId, quantity);
 
-      setCartItems(response.cart?.items || []);
+    await fetchCart();
 
-      return response;
-    } catch (error) {
-      setCartError(
-        error.response?.data?.message || "Could not update cart quantity."
-      );
+    return response;
+  } catch (error) {
+    setCartError(
+      error.response?.data?.message ||
+        "Could not update cart quantity."
+    );
 
-      throw error;
-    }
-  };
-
+    throw error;
+  }
+};
   // Remove one product from the cart
-  const removeProductFromCart = async (productId) => {
-    setCartError("");
+ const removeProductFromCart = async (productId) => {
+  setCartError("");
 
-    try {
-      const response = await removeCartItem(productId);
+  try {
+    const response = await removeCartItem(productId);
 
-      setCartItems(response.cart?.items || []);
+    await fetchCart();
 
-      return response;
-    } catch (error) {
-      setCartError(
-        error.response?.data?.message || "Could not remove product from cart."
-      );
+    return response;
+  } catch (error) {
+    setCartError(
+      error.response?.data?.message ||
+        "Could not remove product from cart."
+    );
 
-      throw error;
-    }
-  };
-
+    throw error;
+  }
+};
   // Clear the entire cart
   const emptyCart = async () => {
     setCartError("");
