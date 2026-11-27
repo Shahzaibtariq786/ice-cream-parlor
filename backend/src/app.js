@@ -13,6 +13,7 @@ app.use(
     credentials: true,
   })
 );
+app.use((req, res, next) => { res.setHeader("Referrer-Policy", "no-referrer"); next(); });
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);

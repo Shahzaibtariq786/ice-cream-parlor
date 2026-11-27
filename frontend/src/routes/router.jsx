@@ -10,6 +10,8 @@ import ProductDetails from "../pages/customer/ProductDetails";
 import Cart from "../pages/customer/Cart";
 import Checkout from "../pages/customer/Checkout";
 import MyOrders from "../pages/customer/MyOrders";
+import OrderConfirmation from "../pages/customer/OrderConfirmation";
+import TrackOrder from "../pages/customer/TrackOrder";
 
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
@@ -30,14 +32,14 @@ const router = createBrowserRouter([
       { path: "products", element: <Products /> },
       { path: "products/:slug", element: <ProductDetails /> },
 
-      // Customer-only routes
+      { path: "cart", element: <Cart /> },
+      { path: "checkout", element: <Checkout /> },
+      { path: "order-confirmation", element: <OrderConfirmation /> },
+      { path: "track-order", element: <TrackOrder /> },
+      { path: "track-order/:orderNumber", element: <TrackOrder /> },
       {
         element: <RequireAuth />,
-        children: [
-          { path: "cart", element: <Cart /> },
-          { path: "checkout", element: <Checkout /> },
-          { path: "my-orders", element: <MyOrders /> },
-        ],
+        children: [{ path: "my-orders", element: <MyOrders /> }],
       },
     ],
   },

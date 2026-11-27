@@ -1,48 +1,46 @@
 const jwt = require("jsonwebtoken");
 
+function readToken(req) {
+  return req.cookies?.token;
+}
+
 async function authAdmin(req, res, next) {
   try {
-    const token = req.cookies.token;
-    if (!token) {
-      return res.status(401).json({
-        message: "Unauthorized",
-      });
-    }
-    const decoded = await jwt.verify(token, process.env.JWT_SECRET);
+    const token = readToken(req);
+    if (!token) return res.status(401).json({ message: "Unauthorized" });
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     if (decoded.role !== "admin") {
-      return res.status(403).json({
-        message: "You don't have access to perform this action. Unauthorized",
-      });
+      return res.status(403).json({ message: "You don't have access to perform this action." });
     }
     req.user = decoded;
     next();
-  } catch (error) {
-    console.log(error);
-    return res.status(401).json({ message: `Unauthorized: ${error}` });
+  } catch {
+    return res.status(401).json({ message: "Invalid or expired token" });
   }
 }
 
-const userStatus = (req, res, next) => {
+function userStatus(req, res, next) {
   try {
-    const token = req.cookies.token;
-
-    if (!token) {
-      return res.status(401).json({
-        message: "Not authenticated",
-      });
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    req.user = decoded;
- 
+    const token = readToken(req);
+    if (!token) return res.status(401).json({ message: "Not authenticated" });
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
     next();
-  } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired token",
-    });
+  } catch {
+    return res.status(401).json({ message: "Invalid or expired token" });
   }
-};
+}
 
+// Guest checkout is public, but if a valid login cookie is present,
+// we use it only to clear that same user's server-side cart after success.
+function optionalUserStatus(req, res, next) {
+  try {
+    const token = readToken(req);
+    req.user = token ? jwt.verify(token, process.env.JWT_SECRET) : null;
+    next();
+  } catch {
+    req.user = null;
+    next();
+  }
+}
 
-module.exports = {authAdmin, userStatus}
+module.exports = { authAdmin, userStatus, optionalUserStatus };

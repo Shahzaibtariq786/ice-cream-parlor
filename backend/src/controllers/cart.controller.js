@@ -249,8 +249,50 @@ const deleteAllCartItems = async (req, res)=>{
 }
 
 
+
+const mergeGuestCart = async (req, res) => {
+  try {
+    const { items } = req.body;
+    if (!Array.isArray(items)) {
+      return res.status(400).json({ message: "Cart items must be an array." });
+    }
+
+    // Validate every entry and confirm every product exists before mutating.
+    const merged = new Map();
+    for (const item of items) {
+      const productId = String(item.productId || "");
+      const quantity = Number(item.quantity);
+      if (!productId || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+        return res.status(400).json({ message: "Guest cart contains an invalid item." });
+      }
+      merged.set(productId, (merged.get(productId) || 0) + quantity);
+    }
+    for (const [id, quantity] of merged) {
+      if (quantity > 50) return res.status(400).json({ message: "A product quantity cannot exceed 50." });
+      const exists = await productModel.exists({ _id: id });
+      if (!exists) return res.status(400).json({ message: "A product in your guest cart is no longer available." });
+    }
+
+    let cart = await cartModel.findOne({ user: req.user.id });
+    if (!cart) cart = await cartModel.create({ user: req.user.id, items: [] });
+
+    for (const [id, quantity] of merged) {
+      const existing = cart.items.find((entry) => entry.product.toString() === id);
+      if (existing) existing.quantity = Math.min(50, existing.quantity + quantity);
+      else cart.items.push({ product: id, quantity });
+    }
+    await cart.save();
+    await cart.populate("items.product");
+    return res.status(200).json({ message: "Guest cart merged successfully.", cart });
+  } catch (error) {
+    console.error("Merge guest cart error:", error);
+    return res.status(400).json({ message: "Could not merge your guest cart." });
+  }
+};
+
 module.exports = {
   createCart,
+  mergeGuestCart,
   getCurrentCart,
   updateCartItem,
   removeItem,

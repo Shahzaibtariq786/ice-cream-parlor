@@ -66,12 +66,15 @@ function Navbar() {
             Products
           </NavLink>
 
+          <NavLink to="/cart" className={linkClass}>
+            Cart
+          </NavLink>
+          <NavLink to="/track-order" className={linkClass}>
+            Track Order
+          </NavLink>
+
           {!authLoading && user && (
             <>
-              <NavLink to="/cart" className={linkClass}>
-                Cart
-              </NavLink>
-
               {user.role === "user" && (
                 <NavLink to="/my-orders" className={linkClass}>
                   My Orders

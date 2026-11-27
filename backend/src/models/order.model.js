@@ -149,9 +149,17 @@ const orderSchema = new mongoose.Schema(
     // Customer account that owns this order
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
+      ref: "user",
+      required: false,
+      default: null,
       index: true,
+    },
+
+    // SHA-256 hash of a guest tracking secret; never return it to clients.
+    trackingTokenHash: {
+      type: String,
+      select: false,
+      sparse: true,
     },
 
     // Products purchased
