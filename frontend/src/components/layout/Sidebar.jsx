@@ -1,30 +1,125 @@
 import { NavLink } from "react-router-dom";
+import {
+  DashboardIcon,
+  ProductsIcon,
+  OrdersIcon,
+  CloseIcon,
+  ChevronLeftIcon,
+} from "../common/Icons";
+
+const BRAND_NAME = "Sweet Scoops";
+const BRAND_SHORT = "SS";
 
 const links = [
-  { to: "/admin", label: "Dashboard", end: true },
-  { to: "/admin/products", label: "Manage Products" },
-  { to: "/admin/orders", label: "Manage Orders" },
+  { to: "/admin", label: "Dashboard", end: true, icon: DashboardIcon },
+  { to: "/admin/products", label: "Manage Products", icon: ProductsIcon },
+  { to: "/admin/orders", label: "Manage Orders", icon: OrdersIcon },
 ];
 
-function Sidebar() {
+/*
+  Desktop (md+): fixed on the left, expanded <-> icons only.
+  Mobile: off-canvas drawer, always shows labels.
+*/
+function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
+  // Hide text only on md+ when collapsed (mobile drawer always shows text)
+  const hideWhenCollapsed = collapsed ? "md:hidden" : "";
+
   return (
-    <aside className="w-full shrink-0 rounded-xl border border-pink-100 bg-white p-4 md:w-60">
-      <h2 className="mb-4 font-bold text-gray-900">Admin Menu</h2>
-      <nav className="flex flex-col gap-2">
-        {links.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            end={link.end}
-            className={({ isActive }) =>
-              `rounded-lg px-3 py-2 text-sm ${isActive ? "bg-pink-100 font-semibold text-pink-800" : "text-gray-700 hover:bg-pink-50"}`
-            }
+    <>
+      {/* Mobile backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={onCloseMobile}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-(--sidebar-w) flex-col border-r border-line bg-surface transition-[width,translate] duration-200 md:translate-x-0 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        } ${collapsed ? "md:w-(--sidebar-w-collapsed)" : ""}`}
+      >
+        {/* Brand */}
+        <div
+          className={`flex h-16 shrink-0 items-center gap-3 border-b border-line px-4 ${
+            collapsed ? "md:justify-center md:px-0" : ""
+          }`}
+        >
+          {/* Replace this span with <img src={logo} alt="Sweet Scoops" className="h-9 w-9" /> later */}
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-accent text-sm font-bold text-on-accent">
+            {BRAND_SHORT}
+          </span>
+          <span className={`truncate text-lg font-bold text-strong ${hideWhenCollapsed}`}>
+            {BRAND_NAME}
+          </span>
+
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close menu"
+            className="icon-btn ml-auto md:hidden"
           >
-            {link.label}
-          </NavLink>
-        ))}
-      </nav>
-    </aside>
+            <CloseIcon />
+          </button>
+        </div>
+
+        {/* Links */}
+        <nav className="flex flex-1 flex-col gap-1 p-3" aria-label="Admin menu">
+          {links.map(({ to, label, end, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={onCloseMobile}
+              aria-label={label}
+              className={({ isActive }) =>
+                `group relative flex h-10 items-center gap-3 rounded-control px-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                  collapsed ? "md:justify-center md:px-0" : ""
+                } ${
+                  isActive
+                    ? "bg-accent-soft font-semibold text-accent-ink"
+                    : "text-muted hover:bg-hover hover:text-strong"
+                }`
+              }
+            >
+              <Icon className="h-5 w-5 shrink-0" />
+              <span className={`truncate ${hideWhenCollapsed}`}>{label}</span>
+
+              {/* Tooltip (desktop, collapsed only) */}
+              {collapsed && (
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute left-full ml-3 hidden rounded-control bg-strong px-2.5 py-1 text-xs font-medium whitespace-nowrap text-page opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+                >
+                  {label}
+                </span>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Collapse toggle (desktop only) */}
+        <div className="hidden shrink-0 border-t border-line p-3 md:block">
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!collapsed}
+            className={`flex h-10 w-full items-center gap-3 rounded-control text-sm text-muted transition-colors hover:bg-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+              collapsed ? "justify-center" : "px-3"
+            }`}
+          >
+            <ChevronLeftIcon
+              className={`h-5 w-5 shrink-0 transition-transform ${
+                collapsed ? "rotate-180" : ""
+              }`}
+            />
+            {!collapsed && <span>Collapse</span>}
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 
