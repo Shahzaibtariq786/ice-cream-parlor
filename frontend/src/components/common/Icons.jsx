@@ -22,7 +22,12 @@ export const SearchIcon = ({ className = "h-4 w-4" }) => (
     <path d="m20 20-3.5-3.5" />
   </Svg>
 );
-
+export const HomeIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="m3 11 9-8 9 8" />
+    <path d="M5 10v10h5v-6h4v6h5V10" />
+  </Svg>
+);
 export const BellIcon = ({ className }) => (
   <Svg className={className}>
     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
@@ -115,5 +120,29 @@ export const KebabIcon = ({ className = "h-[18px] w-[18px]" }) => (
     <circle cx="12" cy="5" r="1.6" />
     <circle cx="12" cy="12" r="1.6" />
     <circle cx="12" cy="19" r="1.6" />
+  </Svg>
+);
+
+export const ChevronDownIcon = ({ className = "h-4 w-4" }) => (
+  <Svg className={className}>
+    <path d="m6 9 6 6 6-6" />
+  </Svg>
+);
+
+export const ChevronRightIcon = ({ className = "h-4 w-4" }) => (
+  <Svg className={className}>
+    <path d="m9 18 6-6-6-6" />
+  </Svg>
+);
+
+export const ChevronsLeftIcon = ({ className = "h-4 w-4" }) => (
+  <Svg className={className}>
+    <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+  </Svg>
+);
+
+export const ChevronsRightIcon = ({ className = "h-4 w-4" }) => (
+  <Svg className={className}>
+    <path d="m6 17 5-5-5-5M13 17l5-5-5-5" />
   </Svg>
 );

@@ -1,16 +1,7 @@
-import useTheme from "../../hooks/useTheme";
-import {
-  MenuIcon,
-  SearchIcon,
-  BellIcon,
-  UserIcon,
-  SunIcon,
-  MoonIcon,
-} from "../common/Icons";
+import ThemeToggle from "../common/ThemeToggle";
+import { MenuIcon, SearchIcon, BellIcon, UserIcon } from "../common/Icons";
 
 function TopBar({ onMenuClick }) {
-  const { isDark, toggle } = useTheme();
-
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-page/90 px-4 backdrop-blur sm:px-6">
       {/* Mobile menu button */}
@@ -31,18 +22,11 @@ function TopBar({ onMenuClick }) {
           <input
             type="text"
             placeholder="Search"
-            className="search-field w-56 lg:w-72"
+            className="search-field w-56 bg-page lg:w-72"
           />
         </label>
 
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          className="icon-btn"
-        >
-          {isDark ? <SunIcon /> : <MoonIcon />}
-        </button>
+        <ThemeToggle />
 
         <button type="button" aria-label="Notifications" className="icon-btn">
           <BellIcon />
@@ -51,7 +35,7 @@ function TopBar({ onMenuClick }) {
         {/* Placeholder avatar: swap <UserIcon /> for <img className="h-full w-full object-cover" ... /> later */}
         <div
           aria-label="Profile"
-          className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-surface text-muted"
+          className="surface flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line text-muted"
         >
           <UserIcon />
         </div>

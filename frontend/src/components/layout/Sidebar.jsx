@@ -1,10 +1,11 @@
-import { NavLink } from "react-router-dom";
+import { NavLink , Link} from "react-router-dom";
 import {
   DashboardIcon,
   ProductsIcon,
   OrdersIcon,
   CloseIcon,
   ChevronLeftIcon,
+  HomeIcon,
 } from "../common/Icons";
 
 const BRAND_NAME = "Sweet Scoops";
@@ -14,6 +15,7 @@ const links = [
   { to: "/admin", label: "Dashboard", end: true, icon: DashboardIcon },
   { to: "/admin/products", label: "Manage Products", icon: ProductsIcon },
   { to: "/admin/orders", label: "Manage Orders", icon: OrdersIcon },
+  { to: "/", label: "Homepage", icon: HomeIcon },
 ];
 
 /*
@@ -36,7 +38,7 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-(--sidebar-w) flex-col border-r border-line bg-surface transition-[width,translate] duration-200 md:translate-x-0 ${
+        className={`surface fixed inset-y-0 left-0 z-40 flex w-(--sidebar-w) flex-col border-r border-line transition-[width,translate] duration-200 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } ${collapsed ? "md:w-(--sidebar-w-collapsed)" : ""}`}
       >
@@ -47,10 +49,10 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
           }`}
         >
           {/* Replace this span with <img src={logo} alt="Sweet Scoops" className="h-9 w-9" /> later */}
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-accent text-sm font-bold text-on-accent">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-edge bg-accent text-sm font-extrabold text-on-accent">
             {BRAND_SHORT}
           </span>
-          <span className={`truncate text-lg font-bold text-strong ${hideWhenCollapsed}`}>
+          <span className={`truncate text-lg font-extrabold text-strong ${hideWhenCollapsed}`}>
             {BRAND_NAME}
           </span>
 
@@ -74,12 +76,12 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
               onClick={onCloseMobile}
               aria-label={label}
               className={({ isActive }) =>
-                `group relative flex h-10 items-center gap-3 rounded-control px-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+                `group relative flex h-10 items-center gap-3 rounded-control px-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 ${
                   collapsed ? "md:justify-center md:px-0" : ""
                 } ${
                   isActive
-                    ? "bg-accent-soft font-semibold text-accent-ink"
-                    : "text-muted hover:bg-hover hover:text-strong"
+                    ? "bg-accent-soft font-bold text-accent-ink"
+                    : "font-medium text-body hover:bg-hover hover:text-strong"
                 }`
               }
             >
@@ -90,7 +92,7 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
               {collapsed && (
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute left-full ml-3 hidden rounded-control bg-strong px-2.5 py-1 text-xs font-medium whitespace-nowrap text-page opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+                  className="pointer-events-none absolute left-full ml-3 hidden rounded-control bg-ink px-2.5 py-1 text-xs font-medium whitespace-nowrap text-page opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
                 >
                   {label}
                 </span>
@@ -106,7 +108,7 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
             onClick={onToggleCollapse}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-expanded={!collapsed}
-            className={`flex h-10 w-full items-center gap-3 rounded-control text-sm text-muted transition-colors hover:bg-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+            className={`flex h-10 w-full items-center gap-3 rounded-control text-sm font-medium text-body transition-colors hover:bg-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 ${
               collapsed ? "justify-center" : "px-3"
             }`}
           >
