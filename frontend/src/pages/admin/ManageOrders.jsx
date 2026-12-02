@@ -1,18 +1,17 @@
 import PageTitle from "../../components/common/PageTitle";
 import { useState, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { getAdminOrders } from "../../services/orderService";
 import { formatCurrency } from "../../utils/formatCurrency";
 import {
   SearchIcon,
   SortIcon,
-  MessageIcon,
-  KebabIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronsLeftIcon,
   ChevronsRightIcon,
+  OrdersIcon,
 } from "../../components/common/Icons";
 
 /* Backend value -> dropdown label. Single source of truth for the select AND the badges. */
@@ -176,6 +175,7 @@ function ManageOrders() {
     };
   }, [searchParams]);
 
+  console.log(orders)
   /* The one function that writes to the URL.
      - merges the changes into the current params
      - empty values are removed (clean URL)
@@ -442,25 +442,17 @@ function ManageOrders() {
                       <td className="table-td">
                         <StatusBadge status={order.status} />
                       </td>
-
-                      <td className="table-td">
-                        <div className="flex items-center justify-end gap-1 text-muted">
-                          <button
-                            type="button"
-                            aria-label="View messages"
-                            className="rounded-md p-1.5 transition-colors hover:bg-surface-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
-                          >
-                            <MessageIcon />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="More actions"
-                            className="rounded-md p-1.5 transition-colors hover:bg-surface-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
-                          >
-                            <KebabIcon />
-                          </button>
-                        </div>
-                      </td>
+<td className="table-td">
+  <div className="flex items-center justify-end">
+    <Link
+      to={`/admin/orders/${order._id}`}
+      className="inline-flex items-center gap-2 rounded-control bg-surface-muted px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-strong transition-colors hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+    >
+      <OrdersIcon className="h-4 w-4 shrink-0" />
+      View Details
+    </Link>
+  </div>
+</td>
                     </tr>
                   );
                 })}

@@ -1,8 +1,20 @@
 import api from "./api";
 
-export const getAllProducts = async () => {
-  const response = await api.get("/products");
+export const getAllProducts = async (page,limit) => {
+  if(page && limit){
+    const response = await api.get(`/products?page=${page}&limit=${limit}`);
   return response.data;
+  }else if(page && !limit){
+    const response = await api.get(`/products?page=${page}`);
+  return response.data;
+  }else if(!page && limit){
+    const response = await api.get(`/products?limit=${limit}`);
+  return response.data;
+  }else{
+    const response = await api.get("/products");
+  return response.data;
+  }
+ 
 };
 
 export const getProductById = async (id) => {

@@ -64,11 +64,19 @@ async function createProduct(req, res) {
 
 async function getAllProducts(req, res) {
   try {
-    const allProducts = await productModel.find();
-
+      let page = Number(req.query.page) || 1;
+    let limit = Number(req.query.limit) || 10;
+    let skip = (page - 1) * limit;
+    const allProducts = await productModel.find().sort({createdAt: -1}).skip(skip).limit(limit);
+  
+    // allProducts =  allProducts.skip(skip).limit(limit)
+    const total = await productModel.countDocuments();
+  
     return res.status(200).json({
       message: "Products fetched successfully",
       allProducts,
+      total,
+      totalPages: Math.ceil(total/limit),
     });
   } catch (error) {
     console.error("Get all products error:", error);

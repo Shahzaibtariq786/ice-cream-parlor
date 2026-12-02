@@ -51,6 +51,11 @@ const productSchema = new mongoose.Schema(
       trim: true,
     },
 
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+
     admin: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "user",

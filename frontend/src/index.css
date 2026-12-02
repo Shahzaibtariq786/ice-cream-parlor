@@ -229,3 +229,26 @@
 @utility quantityBtn {
   @apply min-w-10 rounded-xl border-2 border-edge bg-accent px-2 py-1 text-center text-3xl font-bold text-on-accent shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)];
 }
+
+/* ---- Add these to index.css (next to the other @utility blocks) ---- */
+
+/* Title bar of a card section */
+@utility card-title {
+  @apply border-b border-line px-5 py-4 text-lg font-semibold text-strong;
+}
+
+/* "Label ........ Value" rows inside a card */
+@utility detail-row {
+  @apply flex items-start justify-between gap-4 border-b border-line px-5 py-3 last:border-b-0;
+}
+@utility detail-label {
+  @apply text-sm font-semibold text-strong;
+}
+@utility detail-value {
+  @apply text-right text-sm break-words text-body;
+}
+
+/* Highlighted text on the PAGE (not on a card), e.g. the order number */
+@utility accent-text {
+  @apply text-surface dark:text-accent;
+}

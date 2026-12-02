@@ -22,6 +22,7 @@ import ManageOrders from "../pages/admin/ManageOrders";
 import OrderDetails from "../pages/admin/OrderDetails";
 
 import { RequireAuth } from "../context/AuthContext";
+import AdminProductDetails from "../components/admin/products/AdminProductDetails";
 
 const router = createBrowserRouter([
   {
@@ -57,6 +58,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <Dashboard /> },
           { path: "products", element: <ManageProducts /> },
+          { path: "products/:id", element: <AdminProductDetails/> },
           { path: "orders", element: <ManageOrders /> },
           { path: "orders/:id", element: <OrderDetails /> },
         ],
