@@ -4,53 +4,123 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =====================================================================
-   1. DESIGN TOKENS (LIGHT THEME: sunny, bold, tropical)
-   Change a value here and every component using that name updates.
-   Components use these names (bg-surface, text-muted, ...), never raw colours.
+   SWEET SCOOPS DESIGN SYSTEM
+   Light: Blueberry & Lemon     Dark: Dark Gold & Garnet
 
-   Two "text contexts" exist:
-   - on the PAGE (cream):   text-strong / text-body / text-muted  = dark browns
-   - on a SURFACE (orange cards, sidebar): the `surface` utility below remaps the
-     same names to the cream/yellow on-surface colours automatically.
+   HOW TO RESTYLE THE SITE
+   - Change the RAW PALETTE (section 1) to change a brand colour everywhere.
+   - Change the SEMANTIC TOKENS (sections 2 and 3) to change what a role looks like
+     (e.g. which colour the page, cards or headings use) in light or dark mode.
+   - Components use the semantic names only (bg-surface, text-strong, border-edge ...).
+   ===================================================================== */
+
+/* =====================================================================
+   1. RAW PALETTE, FONTS, SIZES, LIGHT-MODE TOKENS
    ===================================================================== */
 @theme static {
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* ---- Fonts (loaded in main.jsx) ---- */
+  --font-heading: "Bagel Fat One", "Arial Black", "Arial Rounded MT Bold",
+    system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  /* ---- Type scale (size / line-height) ---- */
+  --text-logo: 1.25rem;
+  --text-logo--line-height: 1.5rem;
+  --text-display: 2.375rem;
+  --text-display--line-height: 2.75rem;
+  --text-display-sm: 1.75rem;
+  --text-display-sm--line-height: 2.125rem;
+  --text-headline-lg: 1.5rem;
+  --text-headline-lg--line-height: 1.875rem;
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+
+  /* ---- Shape ---- */
   --radius-card: 1rem;
+  --radius-tile: 0.75rem;
   --radius-control: 0.5rem;
 
-  /* Page + surfaces */
-  --color-page: #fff6e8; /* page bg */
-  --color-surface: #e4572e; /* cards, sidebar, table */
-  --color-surface-muted: #c94a22; /* table header, subtle areas on cards */
-  --color-line: #e8cfa8; /* borders on the page */
-  --color-hover: #ffe9c7; /* hover on the page */
-  --color-surface-line: #b53f1b; /* borders on cards */
-  --color-surface-hover: #ee6a41; /* hover on cards */
+  /* ---- Raw palette ---- */
+  --color-vanilla: #fff8e7;
+  --color-blueberry: #8ccbf5;
+  --color-lemon: #ffe066;
+  --color-mint: #8fe0c4;
+  --color-chocolate: #3b2418;
+  --color-chocolate-muted: #634332;
 
-  /* Text on the page */
-  --color-strong: #3a1308; /* headings, key values */
-  --color-body: #4a1d0e; /* normal text */
-  --color-muted: #8a5a44; /* secondary text */
+  --color-coal-deep: #141210;
+  --color-coal: #1e1e1e;
+  --color-garnet-deep: #2c1a14;
+  --color-garnet: #6b3a2a;
+  --color-sunflower: #ffc72c;
+  --color-vermilion: #e63b2e;
+  --color-warm-white: #fff4e0;
+  --color-warm-muted: #c8b8a2;
 
-  /* Text on surfaces (cards / sidebar) */
-  --color-on-surface: #ffe3a3; /* normal text */
-  --color-on-surface-strong: #fff6e8; /* headings */
-  --color-on-surface-muted: #ffd9a0; /* secondary text */
+  /* ---- Semantic tokens: LIGHT ---- */
+  /* Backgrounds */
+  --color-page: var(--color-vanilla); /* page canvas */
+  --color-surface: var(--color-vanilla); /* default card: tables, forms */
+  --color-surface-muted: var(--color-lemon); /* table header, subtle areas */
+  --color-card-blue: var(--color-blueberry); /* sidebar, gallery cards */
+  --color-card-lemon: var(--color-lemon); /* overview / info cards */
+  --color-card-mint: var(--color-mint); /* description cards */
+  --color-card-strip: var(--color-mint); /* performance strips */
+  --color-tile: var(--color-vanilla); /* nested tiles inside cards */
+  --color-input: #ffffff; /* form fields */
 
-  /* Buttons, tooltips, outlines */
-  --color-ink: #4a1d0e; /* text on page-coloured buttons, tooltips */
-  --color-edge: #4a1d0e; /* dark border + 3D shadow of buttons */
+  /* Lines */
+  --color-edge: var(--color-chocolate); /* 2px borders + solid shadows */
+  --color-line: rgb(59 36 24 / 0.18); /* soft dividers inside cards */
+  --color-input-border: var(--color-chocolate);
+  --color-focus: var(--color-chocolate); /* focus rings, nav underline */
 
-  /* Accent / badges */
-  --color-accent: #ff8a2b; /* badge + primary button bg */
-  --color-accent-soft: #ffbe4c; /* active link highlight */
-  --color-accent-ink: #4a1d0e; /* text on accent-soft */
-  --color-on-accent: #4a1d0e; /* text on accent */
+  /* Interaction */
+  --color-hover: rgb(255 224 102 / 0.35); /* row / button hover */
+  --color-nav-hover: rgb(255 248 231 / 0.55); /* sidebar item hover */
 
-  /* Error text on the page */
-  --color-danger: #b91c1c;
+  /* Text */
+  --color-strong: var(--color-chocolate); /* headings, key values */
+  --color-body: var(--color-chocolate); /* normal text */
+  --color-muted: var(--color-chocolate-muted); /* secondary text */
+  --color-ink: var(--color-chocolate); /* text on page-coloured buttons, tooltips */
+
+  /* Accent (primary buttons, active nav, brand badge) */
+  --color-accent: var(--color-lemon);
+  --color-on-accent: var(--color-chocolate);
+  --color-accent-soft: var(--color-lemon);
+  --color-accent-ink: var(--color-chocolate);
+
+  /* Danger */
+  --color-danger: #b91c1c; /* error text on the page */
+  --color-danger-bg: #b91c1c; /* destructive buttons */
+  --color-on-danger: #ffffff;
+
+  /* Product Active / Inactive badges */
+  --color-badge-active-bg: var(--color-mint);
+  --color-badge-active-text: var(--color-chocolate);
+  --color-badge-active-border: var(--color-chocolate);
+  --color-badge-inactive-bg: #e5e7eb;
+  --color-badge-inactive-text: #374151;
+  --color-badge-inactive-border: #374151;
+
+  /* Heading outline-on-hover */
+  --color-heading-outline: var(--color-chocolate);
 
   /* Order status pills: solid + high contrast (same in light and dark) */
   --color-status-pending: #3b2a00;
@@ -59,53 +129,82 @@
   --color-status-processing-bg: #7c3aed;
   --color-status-shipped: #032b3d;
   --color-status-shipped-bg: #5cc8f2;
+  --color-status-delivery: #4a1d0e;
+  --color-status-delivery-bg: #ff8a2b;
   --color-status-success: #052e16;
   --color-status-success-bg: #86efac;
   --color-status-danger: #ffe4e4;
   --color-status-danger-bg: #7f1d1d;
   --color-status-neutral: #1e1e1e;
   --color-status-neutral-bg: #f5f5f5;
+
+  /* ---- Kept for compatibility with older components (same meaning as before) ---- */
+  --color-surface-line: var(--color-line);
+  --color-surface-hover: var(--color-hover);
+  --color-on-surface: var(--color-body);
+  --color-on-surface-strong: var(--color-strong);
+  --color-on-surface-muted: var(--color-muted);
 }
 
-/* Layout sizes (used by Sidebar + AdminLayout) */
+/* Layout sizes + heading outline settings */
 :root {
   --sidebar-w: 16rem;
   --sidebar-w-collapsed: 4.5rem;
+
+  --heading-stroke: 2px; /* large headings */
+  --heading-stroke-sm: 1.5px; /* small card titles */
+  --heading-glow: none;
 }
 
 /* =====================================================================
    2. DARK THEME: same names, new values
    ===================================================================== */
 .dark {
-  --color-page: #1e1e1e;
-  --color-surface: #4a4a4a;
-  --color-surface-muted: #404040;
-  --color-line: #3d3d3d;
-  --color-hover: #2b2b2b;
-  --color-surface-line: #606060;
-  --color-surface-hover: #585858;
+  --color-page: var(--color-coal-deep);
+  --color-surface: var(--color-coal);
+  --color-surface-muted: var(--color-garnet-deep);
+  --color-card-blue: var(--color-coal); /* sidebar, gallery */
+  --color-card-lemon: var(--color-garnet-deep); /* overview */
+  --color-card-mint: var(--color-coal); /* description */
+  --color-card-strip: var(--color-garnet-deep); /* performance */
+  --color-tile: var(--color-coal);
+  --color-input: var(--color-coal);
 
-  --color-strong: #ff8a2b; /* headings + key values */
-  --color-body: #ffffff; /* normal text */
-  --color-muted: #bdbdbd;
+  --color-edge: var(--color-garnet);
+  --color-line: rgb(107 58 42 / 0.55);
+  --color-input-border: rgb(200 184 162 / 0.55); /* lighter than garnet so fields are visible */
+  --color-focus: var(--color-sunflower);
 
-  --color-on-surface: #ffffff;
-  --color-on-surface-strong: #ff8a2b;
-  --color-on-surface-muted: #bdbdbd;
+  --color-hover: rgb(255 244 224 / 0.07);
+  --color-nav-hover: rgb(255 244 224 / 0.08);
 
-  --color-ink: #f5f5f5;
-  --color-edge: #0f0f0f;
+  --color-strong: var(--color-sunflower);
+  --color-body: var(--color-warm-white);
+  --color-muted: var(--color-warm-muted);
+  --color-ink: var(--color-warm-white);
 
-  --color-accent: #ff8a2b;
-  --color-accent-soft: rgba(255, 138, 43, 0.2);
-  --color-accent-ink: #ffbe4c;
-  --color-on-accent: #1e1e1e;
+  --color-accent: var(--color-sunflower);
+  --color-on-accent: var(--color-coal);
+  --color-accent-soft: var(--color-sunflower);
+  --color-accent-ink: var(--color-coal);
 
-  --color-danger: #f87171;
+  --color-danger: #ff6b5e;
+  --color-danger-bg: var(--color-vermilion);
+  --color-on-danger: #121110;
+
+  --color-badge-active-bg: rgb(255 199 44 / 0.15);
+  --color-badge-active-text: var(--color-sunflower);
+  --color-badge-active-border: var(--color-sunflower);
+  --color-badge-inactive-bg: rgb(255 255 255 / 0.06);
+  --color-badge-inactive-text: var(--color-warm-muted);
+  --color-badge-inactive-border: var(--color-warm-muted);
+
+  --color-heading-outline: var(--color-sunflower);
+  --heading-glow: drop-shadow(0 0 6px rgb(255 199 44 / 0.55));
 }
 
 /* =====================================================================
-   3. GLOBAL TYPOGRAPHY / BASE ELEMENTS
+   3. GLOBAL BASE ELEMENTS
    ===================================================================== */
 @layer base {
   html {
@@ -118,20 +217,31 @@
   body {
     @apply m-0 min-h-screen min-w-80 bg-page font-sans text-body antialiased;
     text-rendering: optimizeLegibility;
-    font-synthesis: none;
+    font-synthesis: none; /* never fake-bold the single-weight heading font */
+  }
+
+  /* Warm glow behind the dark page */
+  html.dark body {
+    background-image: radial-gradient(
+      circle at 80% 0%,
+      rgb(255 199 44 / 0.22),
+      rgb(107 58 42 / 0.42) 40%,
+      var(--color-coal-deep) 78%
+    );
+    background-attachment: fixed;
   }
 
   h1 {
-    @apply text-2xl font-bold tracking-tight text-strong sm:text-3xl;
+    @apply font-heading text-display-sm font-normal tracking-normal text-strong sm:text-display;
   }
   h2 {
-    @apply text-xl font-semibold text-strong;
+    @apply font-heading text-headline-lg font-normal text-strong;
   }
   h3 {
-    @apply text-lg font-semibold text-strong;
+    @apply font-heading text-title-lg font-normal text-strong;
   }
   h4 {
-    @apply text-base font-semibold text-strong;
+    @apply font-sans text-title-md font-bold text-strong;
   }
   p {
     @apply leading-relaxed text-body;
@@ -147,94 +257,143 @@
 }
 
 /* =====================================================================
-   4. REUSABLE BUILDING BLOCKS
+   4. HEADING OUTLINE-ON-HOVER
+   Fill becomes transparent and only an outline remains.
+   Not in a layer on purpose, so it beats text-* colour utilities.
    ===================================================================== */
-
-/* A coloured surface (cards, sidebar): swaps text/border/hover colours for its children */
-@utility surface {
-  @apply bg-surface;
-  --color-body: var(--color-on-surface);
-  --color-strong: var(--color-on-surface-strong);
-  --color-muted: var(--color-on-surface-muted);
-  --color-line: var(--color-surface-line);
-  --color-hover: var(--color-surface-hover);
+.outline-heading,
+.card-title {
+  -webkit-text-stroke: var(--heading-stroke) transparent;
+  transition:
+    color 150ms ease-out,
+    -webkit-text-stroke-color 150ms ease-out,
+    filter 150ms ease-out;
 }
 
+.card-title {
+  --heading-stroke: var(--heading-stroke-sm);
+}
+
+@media (hover: hover) {
+  .outline-heading:hover,
+  .card:hover .card-title {
+    color: transparent;
+    -webkit-text-stroke-color: var(--color-heading-outline);
+    filter: var(--heading-glow);
+  }
+}
+
+/* Keyboard: a heading inside a focused link or button */
+a:focus-visible .outline-heading,
+button:focus-visible .outline-heading {
+  color: transparent;
+  -webkit-text-stroke-color: var(--color-heading-outline);
+  filter: var(--heading-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline-heading,
+  .card-title {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   5. REUSABLE BUILDING BLOCKS
+   ===================================================================== */
+
+/* Old name, kept: a plain card-coloured area */
+@utility surface {
+  @apply bg-surface;
+}
+
+/* Cards: 2px border + solid 4px shadow. Tone is set with data-tone (see Card.jsx):
+   blue | lemon | mint | strip   (default = surface) */
 @utility card {
-  @apply surface rounded-card border border-line shadow-sm;
+  @apply rounded-card border-2 border-edge bg-surface shadow-[0_4px_0_0_var(--color-edge)];
+  &[data-tone="blue"] {
+    background-color: var(--color-card-blue);
+  }
+  &[data-tone="lemon"] {
+    background-color: var(--color-card-lemon);
+  }
+  &[data-tone="mint"] {
+    background-color: var(--color-card-mint);
+  }
+  &[data-tone="strip"] {
+    background-color: var(--color-card-strip);
+  }
+}
+
+/* Title bar of a card section */
+@utility card-title {
+  @apply border-b border-line px-5 py-4 font-heading text-title-lg font-normal text-strong;
 }
 
 /* ---- 3D buttons: dark border + solid bottom shadow, sink when pressed ---- */
-@utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-edge bg-accent px-5 py-2 text-sm font-bold text-on-accent shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)] disabled:cursor-not-allowed disabled:opacity-50;
+@utility btn-base {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-edge px-5 py-2 text-sm font-bold shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)] disabled:cursor-not-allowed disabled:opacity-50;
 }
 
-/* Secondary 3D button (page-coloured fill) */
+@utility btn {
+  @apply btn-base bg-accent text-on-accent hover:brightness-105;
+}
+
+/* Secondary 3D button */
 @utility btn-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-edge bg-page px-5 py-2 text-sm font-bold text-ink shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply btn-base bg-surface text-ink hover:bg-hover;
+}
+
+@utility btn-danger {
+  @apply btn-base bg-danger-bg text-on-danger hover:brightness-110;
+}
+
+/* Square icon-only 3D button */
+@utility btn-icon {
+  @apply btn-base h-10 w-10 rounded-control bg-surface px-0 py-0 text-strong hover:bg-hover;
 }
 
 @utility icon-btn {
-  @apply flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60;
+  @apply flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus;
 }
 
-/* Text input with a search icon on the left. Add a bg class where you use it
-   (bg-page on the page, bg-surface-muted inside a card). */
-@utility search-field {
-  @apply h-10 w-full rounded-control border border-line pr-3 pl-9 text-sm text-body placeholder:text-muted focus:border-ink focus:ring-2 focus:ring-ink/30 focus:outline-none;
+/* Small square action buttons in tables (View / Edit) */
+@utility icon-box {
+  @apply flex h-9 w-9 items-center justify-center rounded-control border-2 border-edge bg-card-mint text-strong shadow-[0_2px_0_0_var(--color-edge)] transition-all hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus active:translate-y-0.5 active:shadow-none;
+}
+@utility icon-box-accent {
+  @apply flex h-9 w-9 items-center justify-center rounded-control border-2 border-edge bg-accent text-on-accent shadow-[0_2px_0_0_var(--color-edge)] transition-all hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus active:translate-y-0.5 active:shadow-none;
 }
 
-/* Generic input / select / date field + its small label.
-   Add a bg class where you use it (bg-surface-muted inside a card, bg-page on the page). */
+/* Form fields. Add a bg class where you use them: bg-input (recommended). */
 @utility field {
-  @apply h-10 w-full rounded-control border border-line px-3 text-sm text-body placeholder:text-muted focus:border-ink focus:ring-2 focus:ring-ink/30 focus:outline-none;
+  @apply h-10 w-full rounded-control border-2 border-input-border px-3 text-sm font-medium text-body placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/40 focus:outline-none;
+}
+
+/* Text input with a search icon on the left */
+@utility search-field {
+  @apply h-10 w-full rounded-control border-2 border-input-border pr-3 pl-9 text-sm font-medium text-body placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus/40 focus:outline-none;
 }
 
 @utility field-label {
-  @apply mb-1 block text-xs font-medium text-muted;
+  @apply mb-1 block text-label-md text-muted;
 }
 
 /* Pagination buttons (active page is marked with aria-current="page") */
 @utility page-btn {
-  @apply flex h-9 min-w-9 items-center justify-center rounded-control px-2 text-sm font-medium text-body transition-colors hover:bg-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+  @apply flex h-9 min-w-9 items-center justify-center rounded-control border-2 border-transparent px-2 text-sm font-medium text-body transition-colors hover:bg-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
   &[aria-current="page"] {
-    @apply bg-accent-soft font-bold text-accent-ink;
+    @apply border-edge bg-accent-soft font-bold text-accent-ink;
   }
 }
 
+/* Tables */
 @utility table-th {
-  @apply px-4 py-3 text-left text-xs font-medium tracking-wide text-muted uppercase;
+  @apply px-4 py-3 text-left text-label-md tracking-wide text-strong uppercase;
 }
 
 @utility table-td {
   @apply px-4 py-4 text-sm text-body;
-}
-
-/* ---- Navbar links ---- */
-@utility nav-link {
-  @apply text-sm font-medium text-body underline-offset-8 transition-colors hover:text-strong hover:underline hover:decoration-accent/70 hover:decoration-4;
-  &[aria-current="page"] {
-    @apply font-bold text-strong underline decoration-accent decoration-4;
-  }
-}
-
-@utility mobile-nav-link {
-  @apply block rounded-control px-3 py-3 text-base font-medium text-body transition-colors hover:bg-hover;
-  &[aria-current="page"] {
-    @apply bg-accent-soft font-bold text-accent-ink;
-  }
-}
-
-/* Your quantity button, now 3D like the others */
-@utility quantityBtn {
-  @apply min-w-10 rounded-xl border-2 border-edge bg-accent px-2 py-1 text-center text-3xl font-bold text-on-accent shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)];
-}
-
-/* ---- Add these to index.css (next to the other @utility blocks) ---- */
-
-/* Title bar of a card section */
-@utility card-title {
-  @apply border-b border-line px-5 py-4 text-lg font-semibold text-strong;
 }
 
 /* "Label ........ Value" rows inside a card */
@@ -242,19 +401,33 @@
   @apply flex items-start justify-between gap-4 border-b border-line px-5 py-3 last:border-b-0;
 }
 @utility detail-label {
-  @apply text-sm font-semibold text-strong;
+  @apply text-sm font-bold text-strong;
 }
 @utility detail-value {
   @apply text-right text-sm break-words text-body;
 }
 
-/* Highlighted text on the PAGE (not on a card), e.g. the order number */
+/* Highlighted text on the page, e.g. the order number */
 @utility accent-text {
-  @apply text-surface dark:text-accent;
+  @apply rounded-control bg-accent px-2 text-on-accent;
 }
-@utility icon-box {
-  @apply flex h-9 w-9 items-center justify-center rounded-control bg-surface-muted text-strong transition-colors hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60;
+
+/* ---- Navbar links ---- */
+@utility nav-link {
+  @apply text-sm font-medium text-body underline-offset-8 transition-colors hover:text-strong hover:underline hover:decoration-focus/70 hover:decoration-4;
+  &[aria-current="page"] {
+    @apply font-bold text-strong underline decoration-focus decoration-4;
+  }
 }
-@utility icon-box-accent {
-  @apply flex h-9 w-9 items-center justify-center rounded-control bg-accent text-on-accent transition-all hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60;
+
+@utility mobile-nav-link {
+  @apply block rounded-control border-2 border-transparent px-3 py-3 text-base font-medium text-body transition-colors hover:bg-hover;
+  &[aria-current="page"] {
+    @apply border-edge bg-accent-soft font-bold text-accent-ink;
+  }
+}
+
+/* Quantity button, 3D like the others */
+@utility quantityBtn {
+  @apply min-w-10 rounded-xl border-2 border-edge bg-accent px-2 py-1 text-center text-3xl font-bold text-on-accent shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)];
 }

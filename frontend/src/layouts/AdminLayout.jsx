@@ -25,7 +25,7 @@ function AdminLayout() {
   }, [collapsed]);
 
   return (
-    <div className="min-h-screen bg-page">
+    <div className="min-h-screen">
       <Sidebar
         collapsed={collapsed}
         mobileOpen={mobileOpen}

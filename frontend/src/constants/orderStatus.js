@@ -12,13 +12,13 @@ export const STATUS_LABELS = Object.fromEntries(
   STATUS_OPTIONS.map(({ value, label }) => [value, label])
 );
 
-/* Solid status pills. Colours come from the tokens in index.css.
+/* Solid status pills. Colours come from the --color-status-* tokens in index.css.
    Keep the class names as full literal strings so Tailwind can detect them. */
 export const STATUS_STYLES = {
   pending: "bg-status-pending-bg text-status-pending",
   confirmed: "bg-status-shipped-bg text-status-shipped",
   preparing: "bg-status-processing-bg text-status-processing",
-  out_for_delivery: "bg-accent text-on-accent",
+  out_for_delivery: "bg-status-delivery-bg text-status-delivery",
   delivered: "bg-status-success-bg text-status-success",
   cancelled: "bg-status-danger-bg text-status-danger",
 };

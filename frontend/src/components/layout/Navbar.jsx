@@ -116,13 +116,13 @@ function Navbar() {
           <Link
             to="/"
             onClick={closeMenu}
-            className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+            className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             {/* Replace this span with <img src={logo} alt="Sweet Scoops" className="h-9 w-9" /> later */}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-edge bg-accent text-sm font-extrabold text-on-accent">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-edge bg-accent font-heading text-sm text-on-accent">
               {BRAND_SHORT}
             </span>
-            <span className="text-xl font-extrabold text-strong">
+            <span className="outline-heading font-heading text-logo text-strong">
               {BRAND_NAME}
             </span>
           </Link>
@@ -160,7 +160,7 @@ function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-line bg-page lg:hidden">
+        <div id="mobile-menu" className="border-t-2 border-edge bg-page lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6">
             {links.map(({ to, label, end }) => (
               <NavLink

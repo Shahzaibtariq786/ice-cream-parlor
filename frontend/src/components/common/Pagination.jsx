@@ -33,7 +33,7 @@ function Pagination({
   onLimitChange,
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-edge p-4">
       <label className="flex items-center gap-2 text-sm text-muted">
         <span>Show</span>
         <span className="relative block w-20">
@@ -41,7 +41,7 @@ function Pagination({
             name="limit"
             value={limit}
             onChange={(e) => onLimitChange(e.target.value)}
-            className="field appearance-none bg-surface-muted pr-8 scheme-dark"
+            className="field appearance-none bg-input pr-8"
           >
             {limitOptions.map(({ value, label }) => (
               <option key={value} value={value}>

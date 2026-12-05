@@ -476,7 +476,7 @@ function ManageProducts() {
                           to={`/admin/products/${product.slug}`}
                           aria-label="View details"
                           title="View details"
-                          className="icon-box"
+                              className="icon-box"
                         >
                           <EyeIcon />
                         </Link>

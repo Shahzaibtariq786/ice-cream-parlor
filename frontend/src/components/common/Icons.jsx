@@ -160,3 +160,30 @@ export const EyeIcon = ({ className = "h-[18px] w-[18px]" }) => (
     <circle cx="12" cy="12" r="3" />
   </Svg>
 );
+export const ArrowLeftIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </Svg>
+);
+export const TrashIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6" />
+  </Svg>
+);
+export const TrendingUpIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />
+  </Svg>
+);
+export const BanIcon = ({ className }) => (
+  <Svg className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m5.6 5.6 12.8 12.8" />
+  </Svg>
+);
+export const CheckCircleIcon = ({ className }) => (
+  <Svg className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12 3 3 5-6" />
+  </Svg>
+);

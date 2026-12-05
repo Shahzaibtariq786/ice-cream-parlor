@@ -1,4 +1,5 @@
-import { NavLink , Link} from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import {
   DashboardIcon,
   ProductsIcon,
@@ -23,8 +24,15 @@ const links = [
   Mobile: off-canvas drawer, always shows labels.
 */
 function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
+  const { user } = useAuth();
+
   // Hide text only on md+ when collapsed (mobile drawer always shows text)
   const hideWhenCollapsed = collapsed ? "md:hidden" : "";
+
+  // Field names on `user` are assumed: change them here if yours differ
+  const displayName = user?.name || user?.email || "Admin";
+  const roleLabel = String(user?.role || "admin");
+  const initial = displayName.charAt(0).toUpperCase();
 
   return (
     <>
@@ -38,22 +46,27 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
       )}
 
       <aside
-        className={`surface fixed inset-y-0 left-0 z-40 flex w-(--sidebar-w) flex-col border-r border-line transition-[width,translate] duration-200 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-(--sidebar-w) flex-col border-r-2 border-edge bg-card-blue transition-[width,translate] duration-200 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } ${collapsed ? "md:w-(--sidebar-w-collapsed)" : ""}`}
       >
         {/* Brand */}
         <div
-          className={`flex h-16 shrink-0 items-center gap-3 border-b border-line px-4 ${
+          className={`flex h-16 shrink-0 items-center gap-3 border-b-2 border-edge px-4 ${
             collapsed ? "md:justify-center md:px-0" : ""
           }`}
         >
           {/* Replace this span with <img src={logo} alt="Sweet Scoops" className="h-9 w-9" /> later */}
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-edge bg-accent text-sm font-extrabold text-on-accent">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-edge bg-accent font-heading text-sm text-on-accent">
             {BRAND_SHORT}
           </span>
-          <span className={`truncate text-lg font-extrabold text-strong ${hideWhenCollapsed}`}>
-            {BRAND_NAME}
+          <span className={`min-w-0 ${hideWhenCollapsed}`}>
+            <span className="outline-heading block truncate font-heading text-logo text-strong">
+              {BRAND_NAME}
+            </span>
+            <span className="block text-label-sm tracking-widest text-muted uppercase">
+              Admin Panel
+            </span>
           </span>
 
           <button
@@ -67,7 +80,7 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
         </div>
 
         {/* Links */}
-        <nav className="flex flex-1 flex-col gap-1 p-3" aria-label="Admin menu">
+        <nav className="flex flex-1 flex-col gap-2 p-3" aria-label="Admin menu">
           {links.map(({ to, label, end, icon: Icon }) => (
             <NavLink
               key={to}
@@ -76,12 +89,12 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
               onClick={onCloseMobile}
               aria-label={label}
               className={({ isActive }) =>
-                `group relative flex h-10 items-center gap-3 rounded-control px-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 ${
+                `group relative flex h-10 items-center gap-3 rounded-control border-2 px-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
                   collapsed ? "md:justify-center md:px-0" : ""
                 } ${
                   isActive
-                    ? "bg-accent-soft font-bold text-accent-ink"
-                    : "font-medium text-body hover:bg-hover hover:text-strong"
+                    ? "border-edge bg-accent-soft font-bold text-accent-ink shadow-[0_3px_0_0_var(--color-edge)]"
+                    : "border-transparent font-medium text-body hover:bg-nav-hover hover:text-strong"
                 }`
               }
             >
@@ -101,24 +114,46 @@ function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile }) {
           ))}
         </nav>
 
-        {/* Collapse toggle (desktop only) */}
-        <div className="hidden shrink-0 border-t border-line p-3 md:block">
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-expanded={!collapsed}
-            className={`flex h-10 w-full items-center gap-3 rounded-control text-sm font-medium text-body transition-colors hover:bg-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 ${
-              collapsed ? "justify-center" : "px-3"
+        {/* Footer: signed-in user + collapse toggle */}
+        <div className="shrink-0 space-y-2 border-t-2 border-edge p-3">
+          <div
+            className={`flex items-center gap-3 rounded-tile border-2 border-edge bg-tile p-2 ${
+              collapsed
+                ? "md:justify-center md:border-0 md:bg-transparent md:p-0"
+                : ""
             }`}
           >
-            <ChevronLeftIcon
-              className={`h-5 w-5 shrink-0 transition-transform ${
-                collapsed ? "rotate-180" : ""
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-edge bg-accent font-heading text-sm text-on-accent">
+              {initial}
+            </span>
+            <span className={`min-w-0 ${hideWhenCollapsed}`}>
+              <span className="block truncate text-label-lg font-bold text-strong">
+                {displayName}
+              </span>
+              <span className="block text-label-sm text-muted capitalize">
+                {roleLabel}
+              </span>
+            </span>
+          </div>
+
+          <div className="hidden md:block">
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!collapsed}
+              className={`flex h-10 w-full items-center gap-3 rounded-control text-sm font-medium text-body transition-colors hover:bg-nav-hover hover:text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
+                collapsed ? "justify-center" : "px-3"
               }`}
-            />
-            {!collapsed && <span>Collapse</span>}
-          </button>
+            >
+              <ChevronLeftIcon
+                className={`h-5 w-5 shrink-0 transition-transform ${
+                  collapsed ? "rotate-180" : ""
+                }`}
+              />
+              {!collapsed && <span>Collapse</span>}
+            </button>
+          </div>
         </div>
       </aside>
     </>
