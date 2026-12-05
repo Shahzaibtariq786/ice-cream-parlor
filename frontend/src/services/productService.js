@@ -17,6 +17,16 @@ export const getAllProducts = async (page,limit) => {
  
 };
 
+export const getAdminProducts = async (params = {}) => {
+  const response = await api.get("/products", { params });
+  return response.data;
+};
+
+export const getProductCategories = async () => {
+  const response = await api.get("/products/categories");
+  return response.data;
+};
+
 export const getProductById = async (id) => {
   const response = await api.get(`/products/${id}`);
   return response.data;

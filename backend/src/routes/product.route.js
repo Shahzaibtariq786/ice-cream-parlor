@@ -7,6 +7,7 @@ const upload = multer({
     storage: multer.memoryStorage()
 })
 router.post("/create-product", authMiddleware.authAdmin, upload.single("thumbnail"), productController.createProduct);
+router.get("/categories", productController.getProductCategories);
 router.get("/", productController.getAllProducts);
 router.get("/:slug", productController.getSingleProduct);
 router.put("/:id", authMiddleware.authAdmin, productController.updateProduct);

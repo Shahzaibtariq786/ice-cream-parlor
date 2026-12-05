@@ -62,21 +62,113 @@ async function createProduct(req, res) {
 }
 
 
+// async function getAllProducts(req, res) {
+//   try {
+//       let page = Number(req.query.page) || 1;
+//     let limit = Number(req.query.limit) || 10;
+//     let skip = (page - 1) * limit;
+//     const allProducts = await productModel.find().sort({createdAt: -1}).skip(skip).limit(limit);
+  
+//     // allProducts =  allProducts.skip(skip).limit(limit)
+//     const total = await productModel.countDocuments();
+  
+//     return res.status(200).json({
+//       message: "Products fetched successfully",
+//       allProducts,
+//       total,
+//       totalPages: Math.ceil(total/limit),
+//     });
+//   } catch (error) {
+//     console.error("Get all products error:", error);
+
+//     return res.status(500).json({
+//       message: "Internal server error",
+//     });
+//   }
+// }
+
+
+/* =====================================================================
+   Backward compatible: with no filter params it behaves exactly as before
+   (newest first, page + limit, same response keys). The public products
+   page keeps working unchanged.
+   ===================================================================== */
+
+// Only these sort values are accepted (never pass raw user input to .sort())
+const SORT_OPTIONS = {
+  newest: { createdAt: -1 },
+  oldest: { createdAt: 1 },
+  price_asc: { price: 1 },
+  price_desc: { price: -1 },
+  title_asc: { title: 1 },
+  title_desc: { title: -1 },
+};
+
+// So a search like "c++" or "(" is treated as plain text, not as a regex
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 async function getAllProducts(req, res) {
   try {
-      let page = Number(req.query.page) || 1;
-    let limit = Number(req.query.limit) || 10;
-    let skip = (page - 1) * limit;
-    const allProducts = await productModel.find().sort({createdAt: -1}).skip(skip).limit(limit);
-  
-    // allProducts =  allProducts.skip(skip).limit(limit)
-    const total = await productModel.countDocuments();
-  
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = Math.max(1, Number.parseInt(req.query.limit, 10) || 10);
+    const skip = (page - 1) * limit;
+
+    /* ---- Filters (all optional) ---- */
+    const filter = {};
+
+    // ?title=choc  -> partial, case-insensitive match
+    const title = String(req.query.title || "").trim();
+    if (title) {
+      filter.title = { $regex: escapeRegex(title), $options: "i" };
+    }
+
+    // ?category=Cakes  -> exact match
+    const category = String(req.query.category || "").trim();
+    if (category) {
+      filter.category = category;
+    }
+
+    // ?minPrice=100&maxPrice=500  -> range (either one can be used alone)
+    const minPrice = Number.parseFloat(req.query.minPrice);
+    const maxPrice = Number.parseFloat(req.query.maxPrice);
+    if (Number.isFinite(minPrice) || Number.isFinite(maxPrice)) {
+      filter.price = {};
+      if (Number.isFinite(minPrice)) filter.price.$gte = minPrice;
+      if (Number.isFinite(maxPrice)) filter.price.$lte = maxPrice;
+    }
+
+    // ?status=active | inactive
+    if (req.query.status === "active") filter.isActive = true;
+    if (req.query.status === "inactive") filter.isActive = false;
+
+    /* ---- Sorting ---- */
+    const sortKey = SORT_OPTIONS[req.query.sort] ? req.query.sort : "newest";
+    // _id as a tie-breaker keeps pages stable when many products share a price/title
+    const sortOrder = { ...SORT_OPTIONS[sortKey], _id: -1 };
+
+    let query = productModel
+      .find(filter)
+      .sort(sortOrder)
+      .skip(skip)
+      .limit(limit);
+
+    // Title sorting ignores upper/lower case (so "apple" is not after "Zebra")
+    if (sortKey.startsWith("title")) {
+      query = query.collation({ locale: "en", strength: 2 });
+    }
+
+    const [allProducts, total] = await Promise.all([
+      query,
+      productModel.countDocuments(filter),
+    ]);
+
     return res.status(200).json({
       message: "Products fetched successfully",
       allProducts,
-      total,
-      totalPages: Math.ceil(total/limit),
+      total, // number of products that match the filters
+      totalPages: Math.ceil(total / limit),
     });
   } catch (error) {
     console.error("Get all products error:", error);
@@ -87,6 +179,25 @@ async function getAllProducts(req, res) {
   }
 }
 
+/* All distinct categories of existing products (for the admin dropdown) */
+async function getProductCategories(req, res) {
+  try {
+    const categories = (await productModel.distinct("category"))
+      .filter((category) => typeof category === "string" && category.trim() !== "")
+      .sort((a, b) => a.localeCompare(b));
+
+    return res.status(200).json({
+      message: "Categories fetched successfully",
+      categories,
+    });
+  } catch (error) {
+    console.error("Get categories error:", error);
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}
 
 const getSingleProduct = async (req, res) => {
   try {
@@ -208,6 +319,7 @@ const deleteProduct = async (req, res) => {
 module.exports = {
   createProduct,
   getAllProducts,
+  getProductCategories,
   getSingleProduct,
   updateProduct,
   deleteProduct,

@@ -252,3 +252,9 @@
 @utility accent-text {
   @apply text-surface dark:text-accent;
 }
+@utility icon-box {
+  @apply flex h-9 w-9 items-center justify-center rounded-control bg-surface-muted text-strong transition-colors hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60;
+}
+@utility icon-box-accent {
+  @apply flex h-9 w-9 items-center justify-center rounded-control bg-accent text-on-accent transition-all hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60;
+}
