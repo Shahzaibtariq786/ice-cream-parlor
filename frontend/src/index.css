@@ -4,23 +4,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =====================================================================
-   SWEET SCOOPS DESIGN SYSTEM
-   Light: Blueberry & Lemon     Dark: Dark Gold & Garnet
+   SWEET SCOOPS DESIGN SYSTEM (Figma "Custom Color Scheme")
+   Light scheme: cream page, orange header/footer.
+   Dark scheme:  pink page, black header/footer. Text stays black on light
+                 surfaces in BOTH schemes (that is how the design works).
 
    HOW TO RESTYLE THE SITE
    - Change the RAW PALETTE (section 1) to change a brand colour everywhere.
-   - Change the SEMANTIC TOKENS (sections 2 and 3) to change what a role looks like
+   - Change the SEMANTIC TOKENS (sections 1 and 2) to change what a role looks like
      (e.g. which colour the page, cards or headings use) in light or dark mode.
    - Components use the semantic names only (bg-surface, text-strong, border-edge ...).
    ===================================================================== */
 
 /* =====================================================================
-   1. RAW PALETTE, FONTS, SIZES, LIGHT-MODE TOKENS
+   1. RAW PALETTE, FONTS, SIZES, LIGHT-SCHEME TOKENS
    ===================================================================== */
 @theme static {
   /* ---- Fonts (loaded in main.jsx) ---- */
-  --font-heading: "Bagel Fat One", "Arial Black", "Arial Rounded MT Bold",
-    system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", "Bricolage Grotesque",
+    ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui,
     -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
@@ -51,18 +53,33 @@
   --text-label-sm--line-height: 1rem;
 
   /* ---- Shape ---- */
-  --radius-card: 1rem;
+  --radius-card: 1rem; /* Figma card-corner-radius = 16 */
   --radius-tile: 0.75rem;
   --radius-control: 0.5rem;
 
-  /* ---- Raw palette ---- */
+  /* ---- Raw palette: Figma variables ---- */
+  --color-pista-dark: #849532; /* Pista Dark Bg */
+  --color-pista-medium: #adc26b; /* Pista Medium Light */
+  --color-pista-light: #c1ce9c; /* Pista Light */
+  --color-pink-page: #fad7d5; /* Light Pink Page Bg */
+  --color-pink-card: #ed756c; /* dark card pink bg (50% in the design) */
+  --color-cream-dark: #ccb351; /* dark cream color */
+  --color-cream-light: #ffe066; /* light cream color / light chocolate */
+  --color-cream-soft: #ffe08f; /* light-cream / light-sch-card-bg */
+  --color-cream-amber: #f9b637; /* cream */
+  --color-brand-orange: #fb6c00; /* orange bg */
+  --color-black-dark: #000000; /* Black Dark Bg */
+  --color-btn-ink: #070a0c; /* Btn Txt Color */
+
+  /* ---- Legacy raw palette (old scheme). No token uses these any more.
+          Delete them once this command finds nothing:
+          git grep -nE "(bg|text|border|from|to|via|ring|shadow)-(vanilla|blueberry|lemon|mint|chocolate|coal|garnet|sunflower|vermilion|warm)" -- frontend/src ---- */
   --color-vanilla: #fff8e7;
   --color-blueberry: #8ccbf5;
   --color-lemon: #ffe066;
   --color-mint: #8fe0c4;
   --color-chocolate: #3b2418;
   --color-chocolate-muted: #634332;
-
   --color-coal-deep: #141210;
   --color-coal: #1e1e1e;
   --color-garnet-deep: #2c1a14;
@@ -72,39 +89,51 @@
   --color-warm-white: #fff4e0;
   --color-warm-muted: #c8b8a2;
 
+  /* ---- Storefront section tokens (light values; dark values in section 2) ---- */
+  --color-sf-header: var(--color-brand-orange); /* header + footer */
+  --color-sf-on-header: #ffffff;
+  --color-sf-hero: var(--color-cream-soft); /* hero, popular picks, steps, testimonials */
+  --color-sf-band: var(--color-cream-soft); /* cubes band, why-us band */
+  --color-sf-card: var(--color-cream-soft); /* cards sitting on a band */
+  --color-sf-card-alt: var(--color-cream-soft); /* cards sitting on the hero colour */
+  --color-sf-dark-band: var(--color-cream-soft); /* fast food section */
+  --color-sf-dark-card: var(--color-cream-soft);
+  --color-sf-on-dark-band: #000000;
+  --color-sf-cta: var(--color-cream-soft);
+
   /* ---- Semantic tokens: LIGHT ---- */
   /* Backgrounds */
-  --color-page: var(--color-vanilla); /* page canvas */
-  --color-surface: var(--color-vanilla); /* default card: tables, forms */
-  --color-surface-muted: var(--color-lemon); /* table header, subtle areas */
-  --color-card-blue: var(--color-blueberry); /* sidebar, gallery cards */
-  --color-card-lemon: var(--color-lemon); /* overview / info cards */
-  --color-card-mint: var(--color-mint); /* description cards */
-  --color-card-strip: var(--color-mint); /* performance strips */
-  --color-tile: var(--color-vanilla); /* nested tiles inside cards */
+  --color-page: var(--color-cream-soft); /* page canvas */
+  --color-surface: #ffffff; /* default card: tables, forms */
+  --color-surface-muted: var(--color-cream-light); /* table header, subtle areas */
+  --color-card-blue: var(--color-brand-orange); /* sidebar, gallery cards */
+  --color-card-lemon: var(--color-cream-light); /* overview / info cards */
+  --color-card-mint: var(--color-pista-light); /* description cards */
+  --color-card-strip: var(--color-pista-medium); /* performance strips */
+  --color-tile: #ffffff; /* nested tiles inside cards */
   --color-input: #ffffff; /* form fields */
 
   /* Lines */
-  --color-edge: var(--color-chocolate); /* 2px borders + solid shadows */
-  --color-line: rgb(59 36 24 / 0.18); /* soft dividers inside cards */
-  --color-input-border: var(--color-chocolate);
-  --color-focus: var(--color-chocolate); /* focus rings, nav underline */
+  --color-edge: #000000; /* borders + solid shadows */
+  --color-line: rgb(0 0 0 / 0.18); /* soft dividers inside cards */
+  --color-input-border: #000000;
+  --color-focus: #000000; /* focus rings, nav underline */
 
   /* Interaction */
-  --color-hover: rgb(255 224 102 / 0.35); /* row / button hover */
-  --color-nav-hover: rgb(255 248 231 / 0.55); /* sidebar item hover */
+  --color-hover: rgb(255 224 102 / 0.6); /* row / button hover */
+  --color-nav-hover: rgb(255 255 255 / 0.55); /* sidebar item hover */
 
   /* Text */
-  --color-strong: var(--color-chocolate); /* headings, key values */
-  --color-body: var(--color-chocolate); /* normal text */
-  --color-muted: var(--color-chocolate-muted); /* secondary text */
-  --color-ink: var(--color-chocolate); /* text on page-coloured buttons, tooltips */
+  --color-strong: #000000; /* headings, key values */
+  --color-body: #000000; /* normal text */
+  --color-muted: rgb(0 0 0 / 0.7); /* secondary text */
+  --color-ink: #000000; /* text on page-coloured buttons, tooltips */
 
   /* Accent (primary buttons, active nav, brand badge) */
-  --color-accent: var(--color-lemon);
-  --color-on-accent: var(--color-chocolate);
-  --color-accent-soft: var(--color-lemon);
-  --color-accent-ink: var(--color-chocolate);
+  --color-accent: var(--color-cream-light);
+  --color-on-accent: var(--color-btn-ink);
+  --color-accent-soft: var(--color-cream-light);
+  --color-accent-ink: var(--color-btn-ink);
 
   /* Danger */
   --color-danger: #b91c1c; /* error text on the page */
@@ -112,15 +141,12 @@
   --color-on-danger: #ffffff;
 
   /* Product Active / Inactive badges */
-  --color-badge-active-bg: var(--color-mint);
-  --color-badge-active-text: var(--color-chocolate);
-  --color-badge-active-border: var(--color-chocolate);
+  --color-badge-active-bg: var(--color-pista-light);
+  --color-badge-active-text: #000000;
+  --color-badge-active-border: #000000;
   --color-badge-inactive-bg: #e5e7eb;
   --color-badge-inactive-text: #374151;
   --color-badge-inactive-border: #374151;
-
-  /* Heading outline-on-hover */
-  --color-heading-outline: var(--color-chocolate);
 
   /* Order status pills: solid + high contrast (same in light and dark) */
   --color-status-pending: #3b2a00;
@@ -146,99 +172,110 @@
   --color-on-surface-muted: var(--color-muted);
 }
 
-/* Layout sizes + heading outline settings */
+/* Layout sizes, Figma stroke widths, sprinkle colours */
 :root {
   --sidebar-w: 16rem;
   --sidebar-w-collapsed: 4.5rem;
 
-  --heading-stroke: 2px; /* large headings */
-  --heading-stroke-sm: 1.5px; /* small card titles */
-  --heading-glow: none;
+  /* Figma variables: card-stroke-*, btn-stroke-* */
+  --card-stroke-sides: 2px;
+  --card-stroke-btm: 10px;
+  --btn-stroke-sides: 2px;
+  --btn-stroke-btm: 8px;
+
+  /* Colours of the click sprinkles (read by utils/sprinkles.js) */
+  --sprinkle-1: #ed756c;
+  --sprinkle-2: #ffe066;
+  --sprinkle-3: #849532;
+  --sprinkle-4: #fb6c00;
+  --sprinkle-5: #ffffff;
+  --sprinkle-6: #c1ce9c;
 }
 
 /* =====================================================================
-   2. DARK THEME: same names, new values
+   2. DARK SCHEME: same names, new values
+   (pink page, black header/footer/fast-food band, text stays black)
    ===================================================================== */
 .dark {
-  --color-page: var(--color-coal-deep);
-  --color-surface: var(--color-coal);
-  --color-surface-muted: var(--color-garnet-deep);
-  --color-card-blue: var(--color-coal); /* sidebar, gallery */
-  --color-card-lemon: var(--color-garnet-deep); /* overview */
-  --color-card-mint: var(--color-coal); /* description */
-  --color-card-strip: var(--color-garnet-deep); /* performance */
-  --color-tile: var(--color-coal);
-  --color-input: var(--color-coal);
+  --color-sf-header: var(--color-black-dark);
+  --color-sf-on-header: #ffffff;
+  --color-sf-hero: var(--color-pink-page);
+  --color-sf-band: var(--color-cream-dark);
+  --color-sf-card: var(--color-cream-light);
+  --color-sf-card-alt: rgb(237 117 108 / 0.5);
+  --color-sf-dark-band: var(--color-black-dark);
+  --color-sf-dark-card: #ffffff;
+  --color-sf-on-dark-band: #ffffff;
+  --color-sf-cta: var(--color-cream-light);
 
-  --color-edge: var(--color-garnet);
-  --color-line: rgb(107 58 42 / 0.55);
-  --color-input-border: rgb(200 184 162 / 0.55); /* lighter than garnet so fields are visible */
-  --color-focus: var(--color-sunflower);
+  --color-page: var(--color-pink-page);
+  --color-surface: #ffffff;
+  --color-surface-muted: var(--color-cream-light);
+  --color-card-blue: var(--color-cream-dark); /* sidebar, gallery */
+  --color-card-lemon: var(--color-cream-light);
+  --color-card-mint: var(--color-pista-light);
+  --color-card-strip: var(--color-pista-medium);
+  --color-tile: #ffffff;
+  --color-input: #ffffff;
 
-  --color-hover: rgb(255 244 224 / 0.07);
-  --color-nav-hover: rgb(255 244 224 / 0.08);
+  --color-edge: #000000;
+  --color-line: rgb(0 0 0 / 0.18);
+  --color-input-border: #000000;
+  --color-focus: #000000;
 
-  --color-strong: var(--color-sunflower);
-  --color-body: var(--color-warm-white);
-  --color-muted: var(--color-warm-muted);
-  --color-ink: var(--color-warm-white);
+  --color-hover: rgb(255 255 255 / 0.5);
+  --color-nav-hover: rgb(255 255 255 / 0.4);
 
-  --color-accent: var(--color-sunflower);
-  --color-on-accent: var(--color-coal);
-  --color-accent-soft: var(--color-sunflower);
-  --color-accent-ink: var(--color-coal);
+  --color-strong: #000000;
+  --color-body: #000000;
+  --color-muted: rgb(0 0 0 / 0.7);
+  --color-ink: #000000;
 
-  --color-danger: #ff6b5e;
-  --color-danger-bg: var(--color-vermilion);
-  --color-on-danger: #121110;
+  --color-accent: var(--color-cream-light);
+  --color-on-accent: var(--color-btn-ink);
+  --color-accent-soft: var(--color-cream-light);
+  --color-accent-ink: var(--color-btn-ink);
 
-  --color-badge-active-bg: rgb(255 199 44 / 0.15);
-  --color-badge-active-text: var(--color-sunflower);
-  --color-badge-active-border: var(--color-sunflower);
-  --color-badge-inactive-bg: rgb(255 255 255 / 0.06);
-  --color-badge-inactive-text: var(--color-warm-muted);
-  --color-badge-inactive-border: var(--color-warm-muted);
+  --color-danger: #b91c1c;
+  --color-danger-bg: #b91c1c;
+  --color-on-danger: #ffffff;
 
-  --color-heading-outline: var(--color-sunflower);
-  --heading-glow: drop-shadow(0 0 6px rgb(255 199 44 / 0.55));
+  --color-badge-active-bg: var(--color-pista-light);
+  --color-badge-active-text: #000000;
+  --color-badge-active-border: #000000;
+  --color-badge-inactive-bg: #e5e7eb;
+  --color-badge-inactive-text: #374151;
+  --color-badge-inactive-border: #374151;
 }
 
 /* =====================================================================
    3. GLOBAL BASE ELEMENTS
    ===================================================================== */
 @layer base {
+  /* Both schemes use light surfaces, so native controls stay light */
   html {
     color-scheme: light;
-  }
-  html.dark {
-    color-scheme: dark;
   }
 
   body {
     @apply m-0 min-h-screen min-w-80 bg-page font-sans text-body antialiased;
     text-rendering: optimizeLegibility;
-    font-synthesis: none; /* never fake-bold the single-weight heading font */
+    font-synthesis: none; /* only real font weights are used, never faked ones */
   }
 
-  /* Warm glow behind the dark page */
-  html.dark body {
-    background-image: radial-gradient(
-      circle at 80% 0%,
-      rgb(255 199 44 / 0.22),
-      rgb(107 58 42 / 0.42) 40%,
-      var(--color-coal-deep) 78%
-    );
-    background-attachment: fixed;
+  /* Bricolage Grotesque is a variable font: headings use its heavy weight */
+  .font-heading {
+    font-weight: 800;
   }
 
   h1 {
-    @apply font-heading text-display-sm font-normal tracking-normal text-strong sm:text-display;
+    @apply font-heading text-display-sm font-extrabold tracking-normal text-strong sm:text-display;
   }
   h2 {
-    @apply font-heading text-headline-lg font-normal text-strong;
+    @apply font-heading text-headline-lg font-extrabold text-strong;
   }
   h3 {
-    @apply font-heading text-title-lg font-normal text-strong;
+    @apply font-heading text-title-lg font-extrabold text-strong;
   }
   h4 {
     @apply font-sans text-title-md font-bold text-strong;
@@ -257,49 +294,7 @@
 }
 
 /* =====================================================================
-   4. HEADING OUTLINE-ON-HOVER
-   Fill becomes transparent and only an outline remains.
-   Not in a layer on purpose, so it beats text-* colour utilities.
-   ===================================================================== */
-.outline-heading,
-.card-title {
-  -webkit-text-stroke: var(--heading-stroke) transparent;
-  transition:
-    color 150ms ease-out,
-    -webkit-text-stroke-color 150ms ease-out,
-    filter 150ms ease-out;
-}
-
-.card-title {
-  --heading-stroke: var(--heading-stroke-sm);
-}
-
-@media (hover: hover) {
-  .outline-heading:hover,
-  .card:hover .card-title {
-    color: transparent;
-    -webkit-text-stroke-color: var(--color-heading-outline);
-    filter: var(--heading-glow);
-  }
-}
-
-/* Keyboard: a heading inside a focused link or button */
-a:focus-visible .outline-heading,
-button:focus-visible .outline-heading {
-  color: transparent;
-  -webkit-text-stroke-color: var(--color-heading-outline);
-  filter: var(--heading-glow);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .outline-heading,
-  .card-title {
-    transition: none;
-  }
-}
-
-/* =====================================================================
-   5. REUSABLE BUILDING BLOCKS
+   4. REUSABLE BUILDING BLOCKS
    ===================================================================== */
 
 /* Old name, kept: a plain card-coloured area */
@@ -307,10 +302,13 @@ button:focus-visible .outline-heading {
   @apply bg-surface;
 }
 
-/* Cards: 2px border + solid 4px shadow. Tone is set with data-tone (see Card.jsx):
-   blue | lemon | mint | strip   (default = surface) */
+/* Cards: 2px border + solid bottom edge (10px total, from the Figma variables).
+   Tone is set with data-tone (see Card.jsx): blue | lemon | mint | strip
+   (default = surface) */
 @utility card {
-  @apply rounded-card border-2 border-edge bg-surface shadow-[0_4px_0_0_var(--color-edge)];
+  @apply rounded-card bg-surface;
+  border: var(--card-stroke-sides) solid var(--color-edge);
+  box-shadow: 0 calc(var(--card-stroke-btm) - var(--card-stroke-sides)) 0 0 var(--color-edge);
   &[data-tone="blue"] {
     background-color: var(--color-card-blue);
   }
@@ -327,16 +325,60 @@ button:focus-visible .outline-heading {
 
 /* Title bar of a card section */
 @utility card-title {
-  @apply border-b border-line px-5 py-4 font-heading text-title-lg font-normal text-strong;
+  @apply border-b border-line px-5 py-4 font-heading text-title-lg font-extrabold text-strong;
 }
 
-/* ---- 3D buttons: dark border + solid bottom shadow, sink when pressed ---- */
+/* ---- 3D buttons ----
+   2px border on all sides plus a solid bottom edge (8px total, Figma btn-stroke).
+   The bottom edge is a hard shadow, so it never changes the layout and the press
+   effect cannot make neighbours jump.
+   Square-outline fix: no default outline or tap highlight. The keyboard focus
+   ring is an outline, which follows the rounded shape. */
 @utility btn-base {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-edge px-5 py-2 text-sm font-bold shadow-[0_4px_0_0_var(--color-edge)] transition-all duration-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus active:translate-y-1 active:shadow-[0_0_0_0_var(--color-edge)] disabled:cursor-not-allowed disabled:opacity-50;
+  --btn-shadow-y: calc(var(--btn-stroke-btm) - var(--btn-stroke-sides));
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap;
+  border: var(--btn-stroke-sides) solid var(--color-edge);
+  box-shadow: 0 var(--btn-shadow-y) 0 0 var(--color-edge);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 120ms ease-out;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  /* Hover: lift */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 calc(var(--btn-shadow-y) + 2px) 0 0 var(--color-edge);
+    }
+  }
+
+  /* Press: sink into the bottom edge */
+  &:active:not(:disabled) {
+    transform: translateY(var(--btn-shadow-y));
+    box-shadow: 0 0 0 0 var(--color-edge);
+    transition-duration: 80ms;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 @utility btn {
-  @apply btn-base bg-accent text-on-accent hover:brightness-105;
+  @apply btn-base bg-accent text-on-accent;
 }
 
 /* Secondary 3D button */
@@ -345,7 +387,7 @@ button:focus-visible .outline-heading {
 }
 
 @utility btn-danger {
-  @apply btn-base bg-danger-bg text-on-danger hover:brightness-110;
+  @apply btn-base bg-danger-bg text-on-danger;
 }
 
 /* Square icon-only 3D button */
