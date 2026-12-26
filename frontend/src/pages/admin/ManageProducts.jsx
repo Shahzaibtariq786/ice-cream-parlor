@@ -6,7 +6,10 @@ import Pagination from "../../components/common/Pagination";
 //   getAdminProducts,
 //   getProductCategories,
 // } from "../../services/productService";
-import { getAdminProducts, getProductCategories } from "../../services/productService";
+import {
+  getAdminProducts,
+  getProductCategories,
+} from "../../services/productService";
 import {
   SearchIcon,
   ChevronDownIcon,
@@ -50,7 +53,8 @@ const validSort = (value) =>
 const validLimit = (value) =>
   PRODUCTS_LIMIT.some((o) => o.value === value) ? value : DEFAULT_LIMIT;
 
-const formatRs = (amount) => `Rs ${Number(amount || 0).toLocaleString("en-PK")}`;
+const formatRs = (amount) =>
+  `Rs ${Number(amount || 0).toLocaleString("en-PK")}`;
 
 // URL -> filter inputs
 function readFilters(params) {
@@ -64,7 +68,14 @@ function readFilters(params) {
   };
 }
 
-function SelectField({ label, name, value, onChange, className = "", children }) {
+function SelectField({
+  label,
+  name,
+  value,
+  onChange,
+  className = "",
+  children,
+}) {
   return (
     <label className={`relative ${className}`}>
       <span className="field-label">{label}</span>
@@ -149,7 +160,9 @@ function ManageProducts() {
       } catch (err) {
         if (!isMount) return;
         setError(
-          err?.response?.data?.message || err?.message || "Failed to get all products"
+          err?.response?.data?.message ||
+            err?.message ||
+            "Failed to get all products",
         );
       } finally {
         if (isMount) {
@@ -189,7 +202,9 @@ function ManageProducts() {
     return (e) => {
       const value = e.target.value;
       setFilters((prev) => ({ ...prev, [key]: value }));
-      updateParams({ [key]: key === "sort" && value === DEFAULT_SORT ? "" : value });
+      updateParams({
+        [key]: key === "sort" && value === DEFAULT_SORT ? "" : value,
+      });
     };
   }
 
@@ -250,7 +265,16 @@ function ManageProducts() {
         title="Manage Products"
         subtitle="Create, edit, and remove products."
       />
-
+      <div>
+        <button type="button" className="btn-outline">
+          <Link
+          className="h-full w-full"
+            to={"/admin/products/create-product"}
+            aria-label="add new product"
+            title="Add new product"
+          >Add new Product</Link>
+        </button>
+      </div>
       <div className="card overflow-hidden">
         {/* Toolbar: stays mounted while data loads */}
         <form
@@ -429,7 +453,9 @@ function ManageProducts() {
                         />
                       ) : (
                         <span className="flex h-10 w-10 items-center justify-center rounded-control bg-surface-muted text-sm font-bold text-strong">
-                          {String(product.title || "?").charAt(0).toUpperCase()}
+                          {String(product.title || "?")
+                            .charAt(0)
+                            .toUpperCase()}
                         </span>
                       )}
                     </td>
@@ -476,7 +502,7 @@ function ManageProducts() {
                           to={`/admin/products/${product.slug}`}
                           aria-label="View details"
                           title="View details"
-                              className="icon-box"
+                          className="icon-box"
                         >
                           <EyeIcon />
                         </Link>

@@ -5,9 +5,10 @@
 
 /* =====================================================================
    SWEET SCOOPS DESIGN SYSTEM (Figma "Custom Color Scheme")
-   Light scheme: cream page, orange header/footer.
-   Dark scheme:  pink page, black header/footer. Text stays black on light
-                 surfaces in BOTH schemes (that is how the design works).
+   Light scheme: WHITE page, cream cards, cream bands (hero, why us, testimonials),
+                 orange header/footer.
+   Dark scheme:  PINK page, black header/footer/fast-food band, dark-cream bands.
+                 Text stays black on light surfaces in BOTH schemes (as in the design).
 
    HOW TO RESTYLE THE SITE
    - Change the RAW PALETTE (section 1) to change a brand colour everywhere.
@@ -70,6 +71,9 @@
   --color-brand-orange: #fb6c00; /* orange bg */
   --color-black-dark: #000000; /* Black Dark Bg */
   --color-btn-ink: #070a0c; /* Btn Txt Color */
+  --color-white-page: #ffffff; /* white-sch-page-bg */
+  /* dark card pink bg at 50% over the pink page, as a solid colour (sampled ~#F4A6A1) */
+  --color-pink-card-mix: color-mix(in srgb, var(--color-pink-card) 50%, var(--color-pink-page));
 
   /* ---- Legacy raw palette (old scheme). No token uses these any more.
           Delete them once this command finds nothing:
@@ -92,19 +96,27 @@
   /* ---- Storefront section tokens (light values; dark values in section 2) ---- */
   --color-sf-header: var(--color-brand-orange); /* header + footer */
   --color-sf-on-header: #ffffff;
-  --color-sf-hero: var(--color-cream-soft); /* hero, popular picks, steps, testimonials */
-  --color-sf-band: var(--color-cream-soft); /* cubes band, why-us band */
-  --color-sf-card: var(--color-cream-soft); /* cards sitting on a band */
-  --color-sf-card-alt: var(--color-cream-soft); /* cards sitting on the hero colour */
-  --color-sf-dark-band: var(--color-cream-soft); /* fast food section */
-  --color-sf-dark-card: var(--color-cream-soft);
-  --color-sf-on-dark-band: #000000;
-  --color-sf-cta: var(--color-cream-soft);
+  --color-sf-hero: var(--color-cream-soft); /* hero */
+  --color-sf-slider: #ffffff; /* first product slider band (cubes) */
+  --color-sf-slider-card: var(--color-cream-soft);
+  --color-sf-grid: #ffffff; /* popular picks band */
+  --color-sf-grid-card: var(--color-cream-soft);
+  --color-sf-slider-alt: #ffffff; /* second product slider band (fast food) */
+  --color-sf-slider-alt-card: var(--color-cream-soft);
+  --color-sf-on-slider-alt: #000000; /* text on that band */
+  --color-sf-why: var(--color-cream-soft); /* why us band */
+  --color-sf-why-card: #ffffff;
+  --color-sf-steps: #ffffff; /* how to order band */
+  --color-sf-steps-card: var(--color-cream-soft);
+  --color-sf-testimonials: var(--color-cream-soft);
+  --color-sf-testimonial-card: #ffffff;
+  --color-sf-cta: #f7f0e8; /* sampled: in Figma this band is an illustration */
 
   /* ---- Semantic tokens: LIGHT ---- */
   /* Backgrounds */
-  --color-page: var(--color-cream-soft); /* page canvas */
-  --color-surface: #ffffff; /* default card: tables, forms */
+  --color-page: var(--color-white-page); /* page canvas (white in the light scheme) */
+  --color-surface: var(--color-cream-soft); /* default card: tables, forms */
+  --color-btn-alt: #ffffff; /* secondary button (Log in, Add to cart) */
   --color-surface-muted: var(--color-cream-light); /* table header, subtle areas */
   --color-card-blue: var(--color-brand-orange); /* sidebar, gallery cards */
   --color-card-lemon: var(--color-cream-light); /* overview / info cards */
@@ -200,16 +212,24 @@
   --color-sf-header: var(--color-black-dark);
   --color-sf-on-header: #ffffff;
   --color-sf-hero: var(--color-pink-page);
-  --color-sf-band: var(--color-cream-dark);
-  --color-sf-card: var(--color-cream-light);
-  --color-sf-card-alt: rgb(237 117 108 / 0.5);
-  --color-sf-dark-band: var(--color-black-dark);
-  --color-sf-dark-card: #ffffff;
-  --color-sf-on-dark-band: #ffffff;
-  --color-sf-cta: var(--color-cream-light);
+  --color-sf-slider: var(--color-cream-dark);
+  --color-sf-slider-card: var(--color-cream-light);
+  --color-sf-grid: var(--color-pink-page);
+  --color-sf-grid-card: var(--color-pink-card-mix);
+  --color-sf-slider-alt: var(--color-black-dark);
+  --color-sf-slider-alt-card: #ffffff;
+  --color-sf-on-slider-alt: #ffffff;
+  --color-sf-why: var(--color-cream-dark);
+  --color-sf-why-card: var(--color-cream-light);
+  --color-sf-steps: var(--color-pink-page);
+  --color-sf-steps-card: var(--color-pink-card-mix);
+  --color-sf-testimonials: var(--color-cream-dark);
+  --color-sf-testimonial-card: var(--color-cream-light);
+  --color-sf-cta: #f4e39e; /* sampled: in Figma this band is an illustration */
 
   --color-page: var(--color-pink-page);
-  --color-surface: #ffffff;
+  --color-surface: var(--color-pink-card-mix);
+  --color-btn-alt: #ffffff;
   --color-surface-muted: var(--color-cream-light);
   --color-card-blue: var(--color-cream-dark); /* sidebar, gallery */
   --color-card-lemon: var(--color-cream-light);
@@ -383,7 +403,7 @@
 
 /* Secondary 3D button */
 @utility btn-outline {
-  @apply btn-base bg-surface text-ink hover:bg-hover;
+  @apply btn-base bg-btn-alt text-ink hover:bg-hover;
 }
 
 @utility btn-danger {
@@ -392,7 +412,7 @@
 
 /* Square icon-only 3D button */
 @utility btn-icon {
-  @apply btn-base h-10 w-10 rounded-control bg-surface px-0 py-0 text-strong hover:bg-hover;
+  @apply btn-base h-10 w-10 rounded-control bg-btn-alt px-0 py-0 text-strong hover:bg-hover;
 }
 
 @utility icon-btn {
