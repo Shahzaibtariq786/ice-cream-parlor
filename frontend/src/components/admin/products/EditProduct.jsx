@@ -1,7 +1,7 @@
 const EditProduct = () => {
   return (
     <>
-    <h2>Edit Product:</h2>
+    <h1>Edit Product:</h1>
     </>
   )
 }

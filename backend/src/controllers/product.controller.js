@@ -4,6 +4,7 @@ const { uploadProductImage } = require("../services/storage.service");
 
 async function createProduct(req, res) {
   try {
+   
     const { title, description, price, category, slug } = req.body;
     const file = req.file;
 

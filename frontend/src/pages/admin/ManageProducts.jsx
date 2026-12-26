@@ -491,7 +491,7 @@ function ManageProducts() {
                       <div className="flex items-center justify-end gap-2">
                         {/* Edit route is a placeholder: change it when the edit page exists */}
                         <Link
-                          to={`/admin/products/${product._id}/edit`}
+                          to={`/admin/products/edit/${product._id}`}
                           aria-label="Edit product"
                           title="Edit"
                           className="icon-box-accent"

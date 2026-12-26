@@ -134,7 +134,7 @@ function AdminProductDetails() {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {/* Edit route is a placeholder: change it when the edit page exists */}
-              <Link to={`/admin/products/${product._id}/edit`} className="btn">
+              <Link to={`/admin/products/edit/${product._id}`} className="btn">
                 <EditIcon className="h-4 w-4" />
                 Edit Product
               </Link>
