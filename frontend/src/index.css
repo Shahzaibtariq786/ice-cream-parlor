@@ -95,7 +95,7 @@
 
   /* ---- Storefront section tokens (light values; dark values in section 2) ---- */
   --color-sf-header: var(--color-brand-orange); /* header + footer */
-  --color-sf-on-header: #ffffff;
+  --color-sf-on-header: #000000; /* dark text on the orange header/footer */
   --color-sf-hero: var(--color-cream-soft); /* hero */
   --color-sf-slider: #ffffff; /* first product slider band (cubes) */
   --color-sf-slider-card: var(--color-cream-soft);
@@ -275,6 +275,7 @@
   /* Both schemes use light surfaces, so native controls stay light */
   html {
     color-scheme: light;
+    scrollbar-gutter: stable; /* locking scroll (menu open) must not shift the page */
   }
 
   body {
@@ -413,6 +414,11 @@
 /* Square icon-only 3D button */
 @utility btn-icon {
   @apply btn-base h-10 w-10 rounded-control bg-btn-alt px-0 py-0 text-strong hover:bg-hover;
+}
+
+/* Round icon-only 3D button (header theme toggle and hamburger) */
+@utility btn-round {
+  @apply btn-icon rounded-full;
 }
 
 @utility icon-btn {
