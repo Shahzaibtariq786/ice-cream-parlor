@@ -27,8 +27,13 @@ export const getProductCategories = async () => {
   return response.data;
 };
 
-export const getProductById = async (id) => {
-  const response = await api.get(`/products/${id}`);
+export const getProductBySlug = async (slug) => {
+  const response = await api.get(`/products/${slug}`);
+  return response.data;
+};
+
+export const getSingleProductById = async (id) => {
+  const response = await api.get(`/products/view/${id}`);
   return response.data;
 };
 

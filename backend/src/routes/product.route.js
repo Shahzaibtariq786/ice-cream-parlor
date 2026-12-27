@@ -10,6 +10,7 @@ router.post("/create-product", authMiddleware.authAdmin, upload.single("thumbnai
 router.get("/categories", productController.getProductCategories);
 router.get("/", productController.getAllProducts);
 router.get("/:slug", productController.getSingleProduct);
+router.get("/view/:id", authMiddleware.authAdmin, productController.getSingleProductById);
 router.put("/:id", authMiddleware.authAdmin, productController.updateProduct);
 router.delete("/:id", authMiddleware.authAdmin, productController.deleteProduct);
 module.exports = router;

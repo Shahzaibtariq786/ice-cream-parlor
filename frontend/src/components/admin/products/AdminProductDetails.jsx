@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getProductById } from "../../../services/productService";
+import { getProductBySlug } from "../../../services/productService";
 import Card from "../../common/Card";
 import Badge from "../../common/Badge";
 import OutlineHeading from "../../common/OutlineHeading";
@@ -45,7 +45,6 @@ function InfoTile({ label, children }) {
 
 function AdminProductDetails() {
   const { id } = useParams();
-
   const [productData, setProductData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -58,7 +57,7 @@ function AdminProductDetails() {
       setError("");
 
       try {
-        const res = await getProductById(id);
+        const res = await getProductBySlug(id);
 
         if (!isMounted) return;
 

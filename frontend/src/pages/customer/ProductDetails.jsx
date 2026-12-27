@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import Loader from "../../components/common/Loader";
 import PageTitle from "../../components/common/PageTitle";
 
-import { getProductById } from "../../services/productService";
+import { getProductBySlug } from "../../services/productService";
 import { useCart } from "../../context/CartContext";
 import { formatCurrency } from "../../utils/formatCurrency";
 function ProductDetails() {
@@ -30,7 +30,7 @@ const { addProductToCart } = useCart();
       setCartMessage("");
 
       try {
-        const data = await getProductById(slug);
+        const data = await getProductBySlug(slug);
         const result = data.product || data.data || data;
 
         if (isMounted) {
