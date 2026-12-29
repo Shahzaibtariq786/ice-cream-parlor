@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { formatCurrency } from "../../utils/formatCurrency";
-
+import default_thumbnail from "../../assets/products/defaults/default-product-img.jpg"
 function ProductCard({ product }) {
   if (!product) return null;
 
@@ -16,7 +16,11 @@ function ProductCard({ product }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-5xl">
-            🍦
+              <img
+            src={default_thumbnail}
+            alt={product.title}
+            className="h-full w-full object-cover"
+          />
           </div>
         )}
       </div>

@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 // Convert a title or custom slug into a URL-friendly slug
@@ -16,9 +15,12 @@ const productSchema = new mongoose.Schema(
   {
     thumbnail: {
       type: String,
-      required: true,
+      default: null,
     },
-
+    thumbnailFileId: {
+      type: String,
+      default: null,
+    },
     title: {
       type: String,
       required: true,
@@ -64,7 +66,7 @@ const productSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 // Generate slug automatically before validation

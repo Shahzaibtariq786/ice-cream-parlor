@@ -1,9 +1,9 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getProductCategories } from "../../../services/productService";
-
+import default_thumbnail from "../../../assets/products/defaults/default-product-img.jpg"
 
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -13,8 +13,7 @@ const ACCEPTED_IMAGE_TYPES = [
   "image/png",
   "image/webp",
 ];
-
-const productSchema = z.object({
+/* const productSchema = z.object({
   thumbnail: z
     .any()
     .refine((files) => files instanceof FileList && files.length > 0, {
@@ -50,6 +49,58 @@ const productSchema = z.object({
     .max(2000, "Description must be 2000 characters or less"),
   status: z.enum(["active", "inactive"]),
 });
+ */
+const productSchema = z.object({
+  thumbnail: z
+    .any()
+    .optional()
+    .refine(
+      (files) => !files || files.length === 0 || files[0].size <= MAX_FILE_SIZE,
+      {
+        message: "Image must be 5MB or smaller",
+      },
+    )
+    .refine(
+      (files) =>
+        !files ||
+        files.length === 0 ||
+        ACCEPTED_IMAGE_TYPES.includes(files[0].type),
+      {
+        message: "Only JPEG, PNG, and WebP images are allowed",
+      },
+    ),
+
+  title: z
+    .string()
+    .trim()
+    .min(2, "Title must be at least 2 characters")
+    .max(120, "Title must be 120 characters or less"),
+
+  slug: z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    "Slug must be lowercase letters, numbers, and hyphens only",
+  )
+  .optional()
+  .or(z.literal("")),
+
+  price: z.coerce
+    .number({ invalid_type_error: "Price must be a valid number" })
+    .positive("Price must be greater than 0"),
+
+  category: z.string().min(1, "Please select a category"),
+
+  description: z
+    .string()
+    .trim()
+    .min(10, "Description must be at least 10 characters")
+    .max(2000, "Description must be 2000 characters or less"),
+
+  status: z.enum(["active", "inactive"]),
+});
 
 export default function ProductForm({ onSubmitForm, initialData }) {
 
@@ -58,6 +109,8 @@ export default function ProductForm({ onSubmitForm, initialData }) {
     register,
     handleSubmit,
     reset,
+    watch,
+    resetField,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(productSchema),
@@ -70,6 +123,26 @@ export default function ProductForm({ onSubmitForm, initialData }) {
       status: "active",
     },
   });
+
+  const thumbnailFiles = watch("thumbnail");
+  const selectedFiles = thumbnailFiles instanceof FileList && thumbnailFiles.length > 0 ? thumbnailFiles[0] : null;
+  
+  const previewUrl = useMemo(() => {
+    if (!selectedFiles) return null;
+    return URL.createObjectURL(selectedFiles);
+  }, [selectedFiles]);
+  useEffect(() => {
+    if (!previewUrl) return;
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
+
+  const handleRemoveThumbnail = () => {
+    // Clears React Hook Form state and resets the native file input
+    resetField('thumbnail', {
+      defaultValue: undefined,
+      keepError: false,
+    });
+  };
 
   useEffect(() => {
   if (initialData) {
@@ -92,7 +165,6 @@ useEffect(()=>{
         console.error(err)
       }
   }
-  console.log(productCategories)
  loadProductCategories();
 }, [])
 
@@ -125,17 +197,45 @@ useEffect(()=>{
         noValidate
         className="space-y-5 p-5"
       >
-        {/* Thumbnail */}
+        
         {initialData?.thumbnail && (
   <div>
     <p className="font-medium mb-2">Current Thumbnail:</p>
     <img
-      src={initialData.thumbnail}
+      src={initialData.thumbnail ? initialData.thumbnail : default_thumbnail}
       alt="Current product"
       className="w-20 h-20 object-cover  border-2 rounded-xl"
     />
   </div>
 )}
+{previewUrl && (
+            <div className="mt-3 flex items-center justify-between gap-4 rounded-tile border-2 border-edge bg-surface-muted p-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={previewUrl}
+                  alt="Selected thumbnail preview"
+                  className="h-24 w-24 shrink-0 rounded-control border-2 border-edge bg-surface object-cover"
+                />
+                <div className="min-w-0">
+                  <p className="truncate text-body-md font-semibold text-strong">
+                    {selectedFiles.name}
+                  </p>
+                  <p className="text-label-md text-muted">
+                    {(selectedFiles.size / 1024).toFixed(1)} KB
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleRemoveThumbnail}
+                className="btn-danger shrink-0 px-3 py-1.5 text-label-md"
+              >
+                Remove
+              </button>
+            </div>
+          )}
+
         <div>
           <label htmlFor="thumbnail" className="field-label">
             Thumbnail 
@@ -174,9 +274,10 @@ useEffect(()=>{
         </div>
 
         {/* Slug */}
-        <div>
+        {
+             <div>
           <label htmlFor="slug" className="field-label">
-            Slug <span className="text-danger">*</span>
+            Slug 
           </label>
           <input
             type="text"
@@ -191,6 +292,7 @@ useEffect(()=>{
             </p>
           )}
         </div>
+        }
 
         {/* Price & Category Row */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -231,7 +333,7 @@ useEffect(()=>{
              
              {
               productCategories.categories && productCategories.categories.map((cat)=>{
-                  return <option value={cat}>{cat}</option>
+                  return <option key={cat} value={cat}>{cat}</option>
                 })
              }
            

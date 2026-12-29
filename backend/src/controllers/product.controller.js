@@ -1,24 +1,27 @@
 
 const productModel = require("../models/product.model");
-const { uploadProductImage } = require("../services/storage.service");
+const { uploadProductImage, deleteProductImage } = require("../services/storage.service");
 
 async function createProduct(req, res) {
   try {
     const { title, description, price, category, slug } = req.body;
     const file = req.file;
 
-    if (!file) {
-      return res.status(400).json({
-        message: "Product thumbnail is required",
-      });
-    }
+    // if (!file) {
+    //   return res.status(400).json({
+    //     message: "Product thumbnail is required",
+    //   });
+    // }
 
     const result = await uploadProductImage(
       file.buffer.toString("base64")
     );
+    console.log("File is: ", file)
+    console.log("Result is: ", result);
 
     const product = await productModel.create({
       thumbnail: result.url,
+      thumbnailFileId: result.fileId,
       title,
       description,
       price,
@@ -32,6 +35,7 @@ async function createProduct(req, res) {
       product: {
         id: product._id,
         thumbnail: product.thumbnail,
+        thumbnailFileId: product.thumbnailFileId,
         title: product.title,
         slug: product.slug,
         description: product.description,
@@ -62,30 +66,6 @@ async function createProduct(req, res) {
 }
 
 
-// async function getAllProducts(req, res) {
-//   try {
-//       let page = Number(req.query.page) || 1;
-//     let limit = Number(req.query.limit) || 10;
-//     let skip = (page - 1) * limit;
-//     const allProducts = await productModel.find().sort({createdAt: -1}).skip(skip).limit(limit);
-  
-//     // allProducts =  allProducts.skip(skip).limit(limit)
-//     const total = await productModel.countDocuments();
-  
-//     return res.status(200).json({
-//       message: "Products fetched successfully",
-//       allProducts,
-//       total,
-//       totalPages: Math.ceil(total/limit),
-//     });
-//   } catch (error) {
-//     console.error("Get all products error:", error);
-
-//     return res.status(500).json({
-//       message: "Internal server error",
-//     });
-//   }
-// }
 
 
 /* =====================================================================
@@ -224,7 +204,7 @@ const getSingleProduct = async (req, res) => {
 };
 
 
-const updateProduct = async (req, res) => {
+/* const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -258,6 +238,109 @@ const updateProduct = async (req, res) => {
     });
   } catch (error) {
     console.error("Update product error:", error);
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "A product with this slug already exists.",
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        message: "Invalid product ID",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error",
+    });
+  }
+}; */
+
+
+const updateProduct = async (req, res) => {
+  let newImageFileId = null;
+
+  try {
+    const { id } = req.params;
+    const file = req.file;
+
+    const product = await productModel.findById(id);
+
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found",
+      });
+    }
+
+    // Keep the old image information before updating it.
+    const oldImageFileId = product.thumbnailFileId;
+
+    // Upload a new image only if the admin selected one.
+    if (file) {
+      const result = await uploadProductImage(
+        file.buffer.toString("base64")
+      );
+
+      newImageFileId = result.fileId;
+
+      product.thumbnail = result.url;
+      product.thumbnailFileId = result.fileId;
+    }
+
+    const { title, description, price, category, slug } = req.body;
+
+    // Update only the fields supplied by the admin.
+    if (title !== undefined) product.title = title;
+    if (description !== undefined) product.description = description;
+    if (price !== undefined) product.price = price;
+    if (category !== undefined) product.category = category;
+
+    if (slug !== undefined) {
+      product.slug = slug;
+    }
+
+    // Save updated product.
+    const updatedProduct = await product.save();
+
+    // Delete the old image only after the database update succeeds.
+    if (
+      newImageFileId &&
+      oldImageFileId &&
+      newImageFileId !== oldImageFileId
+    ) {
+      try {
+        await deleteProductImage(oldImageFileId);
+        console.log("Old product image deleted successfully.");
+      } catch (deleteError) {
+        console.error("Old image deletion failed:", deleteError);
+      }
+    }
+
+    return res.status(200).json({
+      message: "Product updated successfully",
+      product: updatedProduct,
+    });
+
+  } catch (error) {
+    console.error("Update product error:", error);
+
+    // If a new image was uploaded but the database update failed,
+    // try to delete the newly uploaded image.
+    
+    if (newImageFileId) {
+      try {
+        await deleteProductImage(newImageFileId);
+      } catch (deleteError) {
+        console.error("New image rollback failed:", deleteError);
+      }
+    }
 
     if (error.code === 11000) {
       return res.status(409).json({

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-
 import Loader from "../../components/common/Loader";
 import PageTitle from "../../components/common/PageTitle";
-
 import { getProductBySlug } from "../../services/productService";
 import { useCart } from "../../context/CartContext";
 import { formatCurrency } from "../../utils/formatCurrency";
+import default_thumbnail from "../../assets/products/defaults/default-product-img.jpg";
 function ProductDetails() {
   const { slug } = useParams();
 const { addProductToCart } = useCart();
@@ -115,7 +114,7 @@ const handleAddToCart = async () => {
         <div className="h-[350px] min-h-[200px] rounded-2xl bg-pink-50">
           <img
             className="h-full w-full rounded-2xl object-cover"
-            src={product.thumbnail}
+            src={product.thumbnail ? product.thumbnail : default_thumbnail}
             alt={product.title}
           />
         </div>

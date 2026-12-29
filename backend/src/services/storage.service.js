@@ -11,4 +11,9 @@ async function uploadProductImage(file){
     })
     return result;
 }
-module.exports = {uploadProductImage};
+async function deleteProductImage(fileId) {
+  if (!fileId) return;
+
+  return await imageKitClient.files.delete(fileId);
+}
+module.exports = {uploadProductImage, deleteProductImage};
