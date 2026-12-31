@@ -9,7 +9,6 @@ const AddProduct = () => {
         console.log(key, value);
       }
       const res = await createProduct(formData);
-
       console.log("Product created successfully:", res);
     } catch (err) {
       console.log("Backend error response:", err.response?.data);

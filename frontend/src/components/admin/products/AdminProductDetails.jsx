@@ -12,9 +12,10 @@ import {
   TrashIcon,
   TrendingUpIcon,
 } from "../../common/Icons";
-
+import Breadcrumbs from "../../common/Breadcrumbs";
 // Amounts in Pakistani Rupees, e.g. Rs 1,300
-const formatRs = (amount) => `Rs ${Number(amount || 0).toLocaleString("en-PK")}`;
+const formatRs = (amount) =>
+  `Rs ${Number(amount || 0).toLocaleString("en-PK")}`;
 
 const dateFormatter = new Intl.DateTimeFormat("en-PK", {
   timeZone: "Asia/Karachi",
@@ -37,7 +38,9 @@ const SAMPLE_PERFORMANCE = { unitsSold: 142, revenue: 92300, orders: 68 };
 function InfoTile({ label, children }) {
   return (
     <div className="min-w-0 rounded-tile border-2 border-edge bg-tile p-3">
-      <p className="text-label-sm tracking-wide text-muted uppercase">{label}</p>
+      <p className="text-label-sm tracking-wide text-muted uppercase">
+        {label}
+      </p>
       <div className="mt-1 text-body-md font-bold text-strong">{children}</div>
     </div>
   );
@@ -65,7 +68,9 @@ function AdminProductDetails() {
       } catch (err) {
         if (!isMounted) return;
         setError(
-          err?.response?.data?.message || err?.message || "Failed to load product."
+          err?.response?.data?.message ||
+            err?.message ||
+            "Failed to load product.",
         );
       } finally {
         if (isMounted) {
@@ -107,21 +112,11 @@ function AdminProductDetails() {
         <>
           {/* Header */}
           <div className="space-y-3">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-2 text-label-md text-muted"
-            >
-              <Link
-                to="/admin/products"
-                className="inline-flex items-center gap-1 font-bold text-body hover:text-strong hover:underline"
-              >
-                <ArrowLeftIcon className="h-4 w-4" />
-                Back to Products
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span className="truncate">{product.title}</span>
-            </nav>
-
+            <Breadcrumbs
+              prevPage="/admin/products"
+              backPageLabel="Back to Products"
+              currentPage={product.title}
+            />
             <div className="flex flex-wrap items-center gap-3">
               <OutlineHeading as="h1" className="break-words">
                 {product.title}
@@ -138,7 +133,11 @@ function AdminProductDetails() {
                 Edit Product
               </Link>
 
-              <button type="button" onClick={handleToggleActive} className="btn-outline">
+              <button
+                type="button"
+                onClick={handleToggleActive}
+                className="btn-outline"
+              >
                 {product.isActive ? (
                   <BanIcon className="h-4 w-4" />
                 ) : (
@@ -172,7 +171,9 @@ function AdminProductDetails() {
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center font-heading text-display text-strong">
-                      {String(product.title || "?").charAt(0).toUpperCase()}
+                      {String(product.title || "?")
+                        .charAt(0)
+                        .toUpperCase()}
                     </div>
                   )}
                 </div>
@@ -188,16 +189,24 @@ function AdminProductDetails() {
                     </span>
                   </InfoTile>
                   <InfoTile label="Category">
-                    <span className="capitalize">{product.category || "—"}</span>
+                    <span className="capitalize">
+                      {product.category || "—"}
+                    </span>
                   </InfoTile>
                   <InfoTile label="Product ID">
-                    <span className="text-label-md break-all">{product._id}</span>
+                    <span className="text-label-md break-all">
+                      {product._id}
+                    </span>
                   </InfoTile>
                   <InfoTile label="Status">
                     {product.isActive ? "Active" : "Inactive"}
                   </InfoTile>
-                  <InfoTile label="Created Date">{formatDate(product.createdAt)}</InfoTile>
-                  <InfoTile label="Last Updated">{formatDate(product.updatedAt)}</InfoTile>
+                  <InfoTile label="Created Date">
+                    {formatDate(product.createdAt)}
+                  </InfoTile>
+                  <InfoTile label="Last Updated">
+                    {formatDate(product.updatedAt)}
+                  </InfoTile>
                 </div>
               </Card>
 
@@ -218,7 +227,9 @@ function AdminProductDetails() {
                 </span>
                 <div>
                   <h2 className="font-heading text-title-lg">Performance</h2>
-                  <p className="text-label-md text-muted">Rolling 30-day sales</p>
+                  <p className="text-label-md text-muted">
+                    Rolling 30-day sales
+                  </p>
                 </div>
               </div>
 
